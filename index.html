@@ -1961,44 +1961,247 @@ footer.site-footer{
 
 
 
-<footer class="site-footer" style="background:#0C2856;color:#fff;font-family:Arial, sans-serif;padding:40px 0;">
-  <div style="max-width:1100px;margin:auto;padding:0 20px;">
 
-    <p style="margin:0;line-height:1.8;font-size:15px;">
-      <strong>Swiss Aid Connect Foundation</strong><br>
-      Runda Mall Kiambu Road<br>
-      P.O. Box 78547-00100, Nairobi<br><br>
+<footer class="site-footer">
+  <div class="footer-container">
 
-      Email: 
-      <a href="mailto: swissaidconnectfoundation@gmail.com" style="color:#F5C22D;text-decoration:none;">
-        swissaidconnectfoundation@gmail.com
-      </a><br>
+    <!-- FOCUS AREAS -->
+    <div class="footer-focus">
+      <h3>Our Focus Areas</h3>
+      <div class="focus-links">
+        <span>Education</span>
+        <span>Health</span>
+        <span>Youth &amp; Women Empowerment</span>
+        <span>Environment</span>
+        <span>Humanitarian Aid</span>
+      </div>
+    </div>
 
-      WhatsApp: 
-      <a href="https://wa.me/41765258145" target="_blank" style="color:#F5C22D;text-decoration:none;">
-        +254701998225
-      </a><br>
+    <!-- FOUNDATION INFORMATION -->
+    <div class="footer-main">
 
-      Phone: +254701998225 
-    </p>
+      <div class="footer-brand">
+        <img src="https://res.cloudinary.com/dwvt4e9o2/image/upload/v1763476964/Screenshot_73_e5hyu9.png"
+             alt="Swiss Aid Connect Foundation Logo">
+      </div>
 
-    <div style="border-bottom:1px solid rgba(255,255,255,0.3);margin:25px 0;"></div>
+      <div class="footer-description">
+        Swiss Aid Connect Foundation is a non-profit
+        organisation dedicated to community development
+        across our focus areas. We foster sustainable
+        initiatives that create lasting positive change
+        and empower local communities.
+      </div>
 
-    <p style="font-size:13px;line-height:1.7;max-width:900px;">
-      Swiss Aid Connect Foundation is a nonprofit organization supporting communities through education, health, youth programs, and humanitarian assistance.
-    </p>
+    </div>
+
+    <!-- CONTACT INFORMATION -->
+    <div class="footer-contact">
+
+      <div class="contact-line">
+        <span class="contact-icon">📍</span>
+        <span>Swiss Aid Connect Foundation &nbsp;▪&nbsp;
+        Runda Mall Kiambu Road, Nairobi Kenya</span>
+      </div>
+
+      <div class="contact-line">
+        <span class="contact-icon">✉</span>
+        <span>Email:
+          <a href="mailto:info@swissaidconnectfoundation.com">
+            info@swissaidconnectfoundation.com
+          </a>
+        </span>
+
+        <span class="contact-separator">▪</span>
+
+        <span class="contact-icon">☎</span>
+        <span>Phone:
+          <a href="tel:+254701998225">+254701998225</a>
+        </span>
+      </div>
+
+    </div>
 
   </div>
 
-  <div style="text-align:center;margin-top:20px;font-size:13px;">
-    © <span id="year"></span> Swiss Aid Connect Foundation • All rights reserved.
+  <!-- COPYRIGHT -->
+  <div class="footer-bottom">
+    © <span id="footer-year"></span>
+    Swiss Aid Connect Foundation · All rights reserved.
   </div>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </footer>
 
+<style>
+.site-footer {
+  background: linear-gradient(110deg, #08264d, #103e78);
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  width: 100%;
+  padding: 45px 0 0;
+  box-sizing: border-box;
+}
+
+.footer-container {
+  max-width: 1194px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* FOCUS AREAS */
+
+.footer-focus {
+  border-bottom: 3px solid rgba(150, 200, 235, 0.35);
+  padding-bottom: 65px;
+}
+
+.footer-focus h3 {
+  font-size: 27px;
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.focus-links {
+  border-top: 3px solid rgba(150, 200, 235, 0.35);
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px 42px;
+  color: #c5d8ed;
+  font-size: 20px;
+}
+
+/* MAIN CONTENT */
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+  padding: 65px 0 50px;
+  border-bottom: 3px solid rgba(150, 200, 235, 0.35);
+}
+
+.footer-brand img {
+  display: block;
+  max-width: 100%;
+  width: 540px;
+  height: auto;
+  object-fit: contain;
+}
+
+.footer-description {
+  font-size: 21px;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+/* CONTACT DETAILS */
+
+.footer-contact {
+  padding: 30px 0 40px;
+  font-size: 20px;
+  line-height: 2.4;
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.contact-icon {
+  color: #b9d9ff;
+  font-size: 23px;
+  margin-right: 5px;
+}
+
+.footer-contact a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+  color: #b9d9ff;
+}
+
+.contact-separator {
+  margin: 0 5px;
+}
+
+/* COPYRIGHT STRIP */
+
+.footer-bottom {
+  background: rgba(0, 16, 43, 0.45);
+  text-align: center;
+  padding: 23px 15px;
+  font-size: 18px;
+  color: #e4edf8;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+  .site-footer {
+    padding-top: 30px;
+  }
+
+  .footer-focus {
+    padding-bottom: 30px;
+  }
+
+  .footer-focus h3 {
+    font-size: 22px;
+  }
+
+  .focus-links {
+    gap: 12px 20px;
+    font-size: 15px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 35px 0;
+  }
+
+  .footer-brand img {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+  }
+
+  .footer-description {
+    font-size: 17px;
+  }
+
+  .footer-contact {
+    font-size: 15px;
+    padding: 22px 0 30px;
+  }
+
+  .contact-line {
+    margin-bottom: 12px;
+    line-height: 1.8;
+  }
+
+  .footer-bottom {
+    font-size: 14px;
+    padding: 20px 10px;
+  }
+}
+</style>
+
+<script>
+document.getElementById("footer-year").textContent =
+  new Date().getFullYear();
+</script>
+
+
+  
 <div id="donateModal" class="modal">
 
     <div class="modal-content">
