@@ -639,7 +639,7 @@
         // Legacy anon JWT is a public browser key; never use service_role here.
         const SWISSAID_SUPABASE_ANON_JWT = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhodHBsaW5mY2R3Z2FobGh1cmh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU4ODM2NjIsImV4cCI6MjA5MTQ1OTY2Mn0.Zw4p3EIfbn42VKUUy6Wh64Gpvk5N2_95edU3LTIYCf8';
         const SWISSAID_INITIALIZE_FUNCTION =
-            `${SWISSAID_SUPABASE_URL}/functions/v1/swissaid-initialize-payment`;
+            `${SWISSAID_SUPABASE_URL}/functions/v1/swissaid-initialize-payment-`;
 
         // Currency Configurations (CHF/USD for Card & Bank, KSH automatically for M-Pesa)
         const currencyConfigs = {
