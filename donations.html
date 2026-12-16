@@ -91,6 +91,7 @@
         @media (max-width: 420px) { .mpesa-detail-row { align-items:flex-start; flex-direction:column; } .mpesa-copy-btn { width:100%; } }
         #main-cta-btn { min-height: 58px; border-radius: 16px !important; }
         #main-cta-btn:hover { transform: translateY(-1px); }
+        #main-cta-btn:disabled { opacity: .7; cursor: wait; transform: none; }
         #copy-toast { max-width: calc(100vw - 2rem); }
         #thank-you-modal > div { box-shadow: 0 28px 80px rgba(15,23,42,.22); }
         @media (max-width: 640px) {
@@ -532,16 +533,17 @@
                 <!-- PANEL 3: CREDIT / DEBIT INTERNATIONAL CARD FORM           -->
                 <!-- ========================================================= -->
                 <div id="panel-card" role="tabpanel" aria-labelledby="tab-card" class="hidden transition-all duration-300">
-                    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-7">
+                    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-7">
                         <div class="flex items-start gap-3">
-                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-amber-700 shadow-sm">
-                                <i class="fa-regular fa-credit-card text-xl"></i>
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand-blue shadow-sm">
+                                <i class="fa-solid fa-lock text-xl"></i>
                             </span>
                             <div>
-                                <h4 class="text-lg font-bold text-slate-900">Card donations are coming soon</h4>
+                                <h4 class="text-lg font-bold text-slate-900">Secure online donation with Paystack</h4>
                                 <p class="mt-1 text-sm leading-relaxed text-slate-700">
-                                    Secure card payments are not currently enabled on this portal. Please use the bank transfer or M-Pesa options below. We will never ask you to enter or share your card number, expiry date or security code on this page.
+                                    Continue to Paystack's secure checkout to pay by the available methods on your account, including supported cards and mobile money. Your card details are entered on Paystack, not on this website. Online Paystack donations are currently processed in KSH and as one-time gifts.
                                 </p>
+                                <p class="mt-3 text-xs font-semibold text-brand-blue">Please provide your full name and email address below. Phone number is optional.</p>
                             </div>
                         </div>
                     </div>
@@ -549,14 +551,28 @@
 
             </section>
 
-            <!-- Optional Donor Email for Receipt -->
-            <section class="pt-1">
-                <label for="donor-email" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Email Address for Donation Acknowledgment & Receipt <span class="text-slate-400 font-normal">(Optional)</span>
-                </label>
-                <div class="relative">
-                    <i class="fa-regular fa-envelope text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
-                    <input type="email" id="donor-email" placeholder="you@example.com" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-brand-blue focus:ring-2 focus:ring-blue-100 focus:outline-none text-sm transition-all">
+            <!-- Donor details: required for Paystack checkout; optional for manual transfers -->
+            <section class="pt-1 space-y-3">
+                <div>
+                    <label for="donor-name" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Donor Name <span class="text-slate-400 font-normal">(Required for online payment)</span>
+                    </label>
+                    <input type="text" id="donor-name" autocomplete="name" maxlength="120" placeholder="Your full name" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-blue focus:ring-2 focus:ring-blue-100 focus:outline-none text-sm transition-all">
+                </div>
+                <div>
+                    <label for="donor-phone" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Phone Number <span class="text-slate-400 font-normal">(Optional)</span>
+                    </label>
+                    <input type="tel" id="donor-phone" autocomplete="tel" maxlength="30" placeholder="+254 7XX XXX XXX" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-blue focus:ring-2 focus:ring-blue-100 focus:outline-none text-sm transition-all">
+                </div>
+                <div>
+                    <label for="donor-email" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Email Address for Donation Acknowledgment & Receipt <span id="email-required-note" class="text-slate-400 font-normal">(Optional for manual transfers)</span>
+                    </label>
+                    <div class="relative">
+                        <i class="fa-regular fa-envelope text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+                        <input type="email" id="donor-email" autocomplete="email" maxlength="254" placeholder="you@example.com" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-brand-blue focus:ring-2 focus:ring-blue-100 focus:outline-none text-sm transition-all">
+                    </div>
                 </div>
             </section>
 
@@ -615,6 +631,16 @@
     </div>
 
     <script>
+        // SwissAid Connect Foundation - Supabase public project settings.
+        // This publishable key is designed for browser use. Never place a service-role
+        // key or Paystack secret key in this file.
+        const SWISSAID_SUPABASE_URL = 'https://hhtplinfcdwgahlhurhx.supabase.co';
+        const SWISSAID_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_cOXipkG4wSKIkIHwkP04JA_KunvG7T5';
+        // Legacy anon JWT is a public browser key; never use service_role here.
+        const SWISSAID_SUPABASE_ANON_JWT = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhodHBsaW5mY2R3Z2FobGh1cmh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU4ODM2NjIsImV4cCI6MjA5MTQ1OTY2Mn0.Zw4p3EIfbn42VKUUy6Wh64Gpvk5N2_95edU3LTIYCf8';
+        const SWISSAID_INITIALIZE_FUNCTION =
+            `${SWISSAID_SUPABASE_URL}/functions/v1/swissaid-initialize-payment`;
+
         // Currency Configurations (CHF/USD for Card & Bank, KSH automatically for M-Pesa)
         const currencyConfigs = {
             CHF: {
@@ -798,13 +824,20 @@
         function switchPaymentMethod(method) {
             state.paymentMethod = method;
 
-            // Automatically switch currency to KSH when M-Pesa is selected
-            if (method === 'mpesa' && state.currency !== 'KSH') {
+            // Paystack and M-Pesa are configured for KSH. Bank transfers retain CHF/USD.
+            if ((method === 'mpesa' || method === 'card') && state.currency !== 'KSH') {
                 setCurrency('KSH');
-                showToast('Donation currency switched to KSH for M-Pesa');
-            } else if (method !== 'mpesa' && state.currency === 'KSH') {
-                // Switch back to CHF when leaving M-Pesa for international Card/Bank
+                showToast(method === 'mpesa'
+                    ? 'Donation currency switched to KSH for M-Pesa'
+                    : 'Paystack online donations are processed in KSH');
+            } else if (method === 'bank' && state.currency === 'KSH') {
                 setCurrency('CHF');
+            }
+
+            // The current Paystack initialization endpoint creates one-time payments.
+            if (method === 'card' && state.frequency === 'monthly') {
+                setFrequency('once');
+                showToast('Paystack online checkout currently supports one-time donations only');
             }
 
             const methods = ['card', 'bank', 'mpesa'];
@@ -849,7 +882,9 @@
                 ctaText.textContent = amountStr ? `I Have Sent via M-Pesa Paybill (${amountStr}${freqStr})` : `I Have Sent via M-Pesa Paybill (KSH)`;
             } else {
                 ctaBtn.className = "w-full py-4 px-6 rounded-2xl bg-brand-blue hover:bg-brand-blueDark active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-blue-200 transition-all flex items-center justify-center gap-2.5 cursor-pointer";
-                ctaText.textContent = 'Card donations are not yet available';
+                ctaText.textContent = amountStr
+                    ? `Continue to Secure Paystack Checkout (${amountStr})`
+                    : 'Continue to Secure Paystack Checkout';
             }
         }
 
@@ -920,10 +955,78 @@ Payment Reference: DONATION`;
             }
         }
 
-        // Handle Submission & Show Thank-You Modal
+        // Start Paystack hosted checkout. Card data is collected only on Paystack.
+        async function startSwissAidPaystackCheckout() {
+            const name = document.getElementById('donor-name').value.trim();
+            const email = document.getElementById('donor-email').value.trim();
+            const phone = document.getElementById('donor-phone').value.trim();
+            const amount = Number(state.amount);
+
+            if (!name || name.length < 2) {
+                showToast('Please enter your full name.');
+                document.getElementById('donor-name').focus();
+                return;
+            }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast('Please enter a valid email address for your donation receipt.');
+                document.getElementById('donor-email').focus();
+                return;
+            }
+            if (phone && phone.length < 7) {
+                showToast('Please enter a valid phone number, or leave it blank.');
+                document.getElementById('donor-phone').focus();
+                return;
+            }
+            if (state.currency !== 'KSH' || !Number.isSafeInteger(amount) || amount < 1 || amount > 1000000) {
+                showToast('Paystack donations must be a whole KSH amount between 1 and 1,000,000.');
+                return;
+            }
+            if (state.frequency !== 'once') {
+                showToast('Please select One-Time for Paystack donations.');
+                return;
+            }
+
+            const button = document.getElementById('main-cta-btn');
+            const buttonText = document.getElementById('cta-text');
+            const previousText = buttonText.textContent;
+            button.disabled = true;
+            buttonText.textContent = 'Connecting securely to Paystack…';
+
+            try {
+                const response = await fetch(SWISSAID_INITIALIZE_FUNCTION, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SWISSAID_SUPABASE_PUBLISHABLE_KEY,
+                        'Authorization': `Bearer ${SWISSAID_SUPABASE_ANON_JWT}`
+                    },
+                    body: JSON.stringify({ name, email, phone, amount })
+                });
+
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.checkout_url) {
+                    console.error('SwissAid payment initialization failed:', result);
+                    throw new Error(result.error || result.message || 'Unable to start payment. Please try again.');
+                }
+
+                // Only redirect to a valid HTTPS Paystack checkout URL.
+                const checkout = new URL(result.checkout_url);
+                if (checkout.protocol !== 'https:' || !/(^|\.)paystack\.com$/i.test(checkout.hostname)) {
+                    throw new Error('The payment provider returned an unexpected checkout address.');
+                }
+                window.location.assign(checkout.href);
+            } catch (error) {
+                console.error('SwissAid Paystack checkout error:', error);
+                showToast(error.message || 'Could not connect to Paystack. Please try again.');
+                button.disabled = false;
+                buttonText.textContent = previousText;
+            }
+        }
+
+        // Handle submission for Paystack or acknowledge manual payment instructions.
         function handleDonationSubmit() {
             if (state.paymentMethod === 'card') {
-                showToast('Card payments are not yet available. Please choose Bank Transfer or M-Pesa.');
+                startSwissAidPaystackCheckout();
                 return;
             }
             if (!(state.amount > 0) || !Number.isFinite(Number(state.amount))) {
@@ -933,8 +1036,7 @@ Payment Reference: DONATION`;
 
             const methodNames = {
                 bank: 'Bank Transfer (Equity Bank Kenya)',
-                mpesa: 'M-Pesa Paybill (247247 • Ref: 9 • KSH)',
-                card: 'Credit / Debit Card'
+                mpesa: 'M-Pesa Paybill (247247 • Ref: 9 • KSH)'
             };
 
             const amountDisplay = state.amount > 0 ? formatMoney(state.currency, state.amount) : `Custom Gift (${state.currency})`;
