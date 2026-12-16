@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | SwissAid Connect Foundation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0B5FA5',
+                            blueDark: '#08477D',
+                            blueLight: '#EBF4FC',
+                            green: '#18A538',
+                            greenDark: '#12822B',
+                            greenLight: '#EAF8EE',
+                            indigo: '#0B5FA5',
+                            skyCard: '#F0F7FD',
+                            skyBorder: '#CCE3F5',
+                            tealDark: '#08477D',
+                            mpesa: '#18A538'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root { color-scheme: light; }
+        html { scroll-behavior: smooth; }
+        body {
+            background:
+                radial-gradient(ellipse at 12% 0%, rgba(11,95,165,.07), transparent 34rem),
+                radial-gradient(ellipse at 92% 12%, rgba(24,165,56,.055), transparent 30rem),
+                #f5f8fc;
+        }
+        header {
+            background: rgba(255,255,255,.92) !important;
+            border-bottom-color: rgba(148,163,184,.22) !important;
+            box-shadow: 0 8px 30px rgba(15,23,42,.035);
+            backdrop-filter: blur(16px);
+        }
+        main { max-width: 850px !important; }
+        .bg-gradient-to-br {
+            box-shadow: 0 24px 60px rgba(8,71,125,.18) !important;
+        }
+        main > .bg-white.rounded-3xl {
+            border: 1px solid rgba(203,213,225,.72) !important;
+            box-shadow: 0 18px 55px rgba(15,23,42,.055) !important;
+        }
+        section h3 { letter-spacing: -.025em; }
+        .payment-box {
+            min-height: 142px;
+            border-radius: 18px !important;
+            box-shadow: 0 3px 12px rgba(15,23,42,.025);
+        }
+        .payment-box:hover { transform: translateY(-2px); }
+        .payment-box:focus-visible, button:focus-visible, input:focus-visible {
+            outline: 3px solid rgba(11,95,165,.22);
+            outline-offset: 2px;
+        }
+        .amount-btn {
+            min-height: 66px !important;
+            border-radius: 15px !important;
+        }
+        input, button { -webkit-tap-highlight-color: transparent; }
+        input { transition: border-color .18s ease, box-shadow .18s ease; }
+        #panel-bank > div, #panel-mpesa > div, #panel-card > div {
+            border-radius: 20px !important;
+            box-shadow: 0 8px 26px rgba(15,23,42,.035);
+        }
+        .mpesa-card { border-top: 4px solid #00A650; box-shadow: 0 12px 34px rgba(15,23,42,.07); }
+        .mpesa-detail-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding: .9rem 1rem; border:1px solid #e2e8f0; border-radius: .85rem; background:#fff; }
+        .mpesa-copy-btn { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; flex-shrink:0; border:1px solid #b7e4ca; border-radius:.65rem; padding:.55rem .75rem; background:#f0fdf4; color:#087c3b; font-size:.75rem; font-weight:700; transition:background .18s ease,border-color .18s ease; }
+        .mpesa-copy-btn:hover { background:#dcfce7; border-color:#86d6a8; }
+        @media (max-width: 420px) { .mpesa-detail-row { align-items:flex-start; flex-direction:column; } .mpesa-copy-btn { width:100%; } }
+        #main-cta-btn { min-height: 58px; border-radius: 16px !important; }
+        #main-cta-btn:hover { transform: translateY(-1px); }
+        #copy-toast { max-width: calc(100vw - 2rem); }
+        #thank-you-modal > div { box-shadow: 0 28px 80px rgba(15,23,42,.22); }
+        @media (max-width: 640px) {
+            main { padding-top: 1.1rem !important; }
+            main > .bg-gradient-to-br { border-radius: 22px !important; }
+            main > .bg-white.rounded-3xl { padding: 1.15rem !important; border-radius: 22px !important; }
+            .payment-box { min-height: 116px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Top Trust & Organization Header -->
+    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <!-- Official SwissAid Connect Foundation Circular Emblem (SVG Recreation) -->
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-slate-200/90 shadow-sm flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+                    <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SwissAid Connect Foundation Logo">
+                        <circle cx="100" cy="100" r="98" fill="#FFFFFF"/>
+                        <!-- Top Blue Double Arcs -->
+                        <path d="M 48 64 A 62 62 0 0 1 152 64" fill="none" stroke="#0B5FA5" stroke-width="6.5" stroke-linecap="butt"/>
+                        <path d="M 57 70 A 51 51 0 0 1 143 70" fill="none" stroke="#0B5FA5" stroke-width="5.5" stroke-linecap="butt"/>
+                        <!-- Bottom Blue Double Arcs -->
+                        <path d="M 56 144 A 62 62 0 0 0 144 144" fill="none" stroke="#0B5FA5" stroke-width="6.5" stroke-linecap="butt"/>
+                        <path d="M 63 136 A 51 51 0 0 0 137 136" fill="none" stroke="#0B5FA5" stroke-width="5.5" stroke-linecap="butt"/>
+                        <!-- Left Green Laurel Branch -->
+                        <g fill="#18A538">
+                            <path d="M 55 142 Q 36 105 51 68" fill="none" stroke="#18A538" stroke-width="2.5" stroke-linecap="round"/>
+                            <ellipse cx="47" cy="76" rx="3.2" ry="7" transform="rotate(-35 47 76)"/>
+                            <ellipse cx="43" cy="88" rx="3.2" ry="7.5" transform="rotate(-45 43 88)"/>
+                            <ellipse cx="41" cy="101" rx="3.2" ry="7.5" transform="rotate(-55 41 101)"/>
+                            <ellipse cx="42" cy="114" rx="3.2" ry="7.5" transform="rotate(-65 42 114)"/>
+                            <ellipse cx="46" cy="127" rx="3.2" ry="7.5" transform="rotate(-72 46 127)"/>
+                            <ellipse cx="52" cy="138" rx="3" ry="6.5" transform="rotate(-78 52 138)"/>
+                        </g>
+                        <!-- Right Green Laurel Branch -->
+                        <g fill="#18A538">
+                            <path d="M 145 142 Q 164 105 149 68" fill="none" stroke="#18A538" stroke-width="2.5" stroke-linecap="round"/>
+                            <ellipse cx="153" cy="76" rx="3.2" ry="7" transform="rotate(35 153 76)"/>
+                            <ellipse cx="157" cy="88" rx="3.2" ry="7.5" transform="rotate(45 157 88)"/>
+                            <ellipse cx="159" cy="101" rx="3.2" ry="7.5" transform="rotate(55 159 101)"/>
+                            <ellipse cx="158" cy="114" rx="3.2" ry="7.5" transform="rotate(65 158 114)"/>
+                            <ellipse cx="154" cy="127" rx="3.2" ry="7.5" transform="rotate(72 154 127)"/>
+                            <ellipse cx="148" cy="138" rx="3" ry="6.5" transform="rotate(78 148 138)"/>
+                        </g>
+                        <!-- Center Green Handshake -->
+                        <g fill="#18A538" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round">
+                            <!-- Left Cuff -->
+                            <polygon points="58,95 70,76 79,82 67,101"/>
+                            <!-- Right Cuff -->
+                            <polygon points="142,95 130,76 121,82 133,101"/>
+                            <!-- Right Hand / Palm & Fingers -->
+                            <path d="M 122 84 L 104 82 C 97 81 91 84 87 90 C 84 94 87 98 92 96 L 101 92 L 125 111 C 128 114 124 119 120 116 L 107 106 L 120 118 C 123 121 119 126 115 123 L 102 112 L 113 123 C 116 126 112 130 108 127 L 96 118 L 104 126 C 107 129 103 133 99 130 L 72 108 L 78 85 L 92 86"/>
+                            <!-- Left Hand Clasping Fingers -->
+                            <rect x="70" y="106" width="12" height="6.5" rx="3.2" transform="rotate(-42 70 106)"/>
+                            <rect x="76" y="112" width="13" height="6.5" rx="3.2" transform="rotate(-42 76 112)"/>
+                            <rect x="82" y="118" width="13" height="6.5" rx="3.2" transform="rotate(-42 82 118)"/>
+                            <rect x="89" y="123" width="11" height="6.5" rx="3.2" transform="rotate(-42 89 123)"/>
+                        </g>
+                        <!-- Green Bottom Banner Strip -->
+                        <rect x="30" y="164" width="140" height="14" rx="4" fill="#18A538"/>
+                        <text x="100" y="174" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="8.2" font-style="italic" font-weight="600">Connecting communities, Empowering lives</text>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-brand-blue text-base sm:text-lg leading-tight tracking-tight uppercase">
+                        Swiss Aid Connect <span class="block sm:inline font-bold text-brand-blueDark text-xs sm:text-sm tracking-[0.18em]">FOUNDATION</span>
+                    </h1>
+                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-md bg-brand-green text-white text-[11px] sm:text-xs font-medium italic shadow-2xs">
+                        Connecting communities, Empowering lives
+                    </span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-1.5 text-xs font-semibold text-brand-greenDark bg-brand-greenLight border border-emerald-200/80 px-3 py-1.5 rounded-full shrink-0">
+                <i class="fa-solid fa-shield-halved text-brand-green"></i>
+                <span>Verified Official Portal</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Donation Container -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        
+        <!-- Warm Hero Banner Card featuring full Official Brand Emblem -->
+        <div class="bg-gradient-to-br from-[#083B66] via-[#0B5FA5] to-[#117A43] rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-6 relative overflow-hidden">
+            <div class="relative z-10">
+                <!-- Hero Text -->
+                <div class="text-center sm:text-left max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-emerald-100 backdrop-blur-sm mb-2.5">
+                        <i class="fa-solid fa-hand-holding-heart text-emerald-300"></i> Direct Humanitarian Impact
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug mb-2">
+                        Connecting Communities, Empowering Lives
+                    </h2>
+                    <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                        Your generosity directly funds healthcare access, clean water initiatives, and education programs through SwissAid Connect Foundation.
+                    </p>
+                </div>
+            </div>
+            <!-- Decorative subtle background circle -->
+            <div class="absolute -right-12 -bottom-16 w-56 h-56 rounded-full bg-emerald-400/20 blur-2xl pointer-events-none"></div>
+        </div>
+
+        <!-- Main Checkout Card -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-8">
+            
+            <!-- STEP 1: Donation Frequency, Currency & Amount -->
+            <section aria-labelledby="step-amount-heading">
+                <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-brand-blue text-white font-bold text-sm flex items-center justify-center shadow-sm shadow-blue-200">1</span>
+                        <div>
+                            <h3 id="step-amount-heading" class="text-lg font-bold text-slate-900">Choose Your Gift Amount</h3>
+                            <p id="currency-subtitle" class="text-xs text-slate-500">Select frequency, currency, and donation tier</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <!-- Currency Selector (CHF / USD / KSH) -->
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/60" role="group" aria-label="Select currency">
+                            <button type="button" id="curr-CHF" onclick="setCurrency('CHF')" class="curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-blue shadow-sm transition-all">
+                                CHF
+                            </button>
+                            <button type="button" id="curr-USD" onclick="setCurrency('USD')" class="curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
+                                USD
+                            </button>
+                            <button type="button" id="curr-KSH" onclick="setCurrency('KSH')" class="curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
+                                KSH
+                            </button>
+                        </div>
+
+                        <!-- Frequency Toggle -->
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/60" role="group" aria-label="Donation frequency">
+                            <button type="button" id="freq-once" onclick="setFrequency('once')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all">
+                                One-Time
+                            </button>
+                            <button type="button" id="freq-monthly" onclick="setFrequency('monthly')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1">
+                                Monthly <i class="fa-solid fa-heart text-brand-green text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Preset Amount Pills (rendered per selected currency) -->
+                <div id="amount-presets-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-3">
+                    <!-- Populated via JS -->
+                </div>
+
+                <p id="impact-caption" class="text-xs text-slate-600 bg-slate-50 border border-slate-200/70 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles text-brand-green"></i>
+                    <span><strong>CHF 100</strong> provides essential medical supplies and clean water kits for a family for 3 months.</span>
+                </p>
+            </section>
+
+            <hr class="border-slate-100">
+
+            <!-- STEP 2: Payment Method (3 Interactive Selection Boxes) -->
+            <section aria-labelledby="payment-method-heading">
+                <div class="flex items-start gap-3 mb-5">
+                    <span class="w-8 h-8 rounded-full bg-brand-blue text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm shadow-blue-200">2</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 id="payment-method-heading" class="text-lg font-bold text-slate-900">Payment Method</h3>
+                            <span class="text-slate-400 hover:text-slate-600 cursor-help" title="Choose your preferred donation channel below">
+                                <i class="fa-solid fa-circle-info text-sm"></i>
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-500">All international cards, direct bank transfers, and M-Pesa (in KSH) accepted.</p>
+                    </div>
+                </div>
+
+                <!-- 3 Payment Method Selection Boxes -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6" role="tablist" aria-label="Select payment method">
+                    
+                    <!-- Box 1: Credit / Debit -->
+                    <button type="button" role="tab" id="tab-card" aria-selected="false" aria-controls="panel-card" onclick="switchPaymentMethod('card')"
+                        class="payment-box group flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 transition-all duration-200 cursor-pointer focus:outline-none">
+                        <div class="w-12 h-10 mb-2.5 flex items-center justify-center transition-transform group-hover:scale-105">
+                            <svg class="w-11 h-9" viewBox="0 0 48 36" fill="none">
+                                <rect x="2" y="3" width="44" height="30" rx="5" fill="#FBBF24"/>
+                                <rect x="2" y="9" width="44" height="6" fill="#334155"/>
+                                <rect x="7" y="21" width="14" height="4" rx="1.5" fill="#FEF3C7"/>
+                                <circle cx="37" cy="23" r="3.5" fill="#EF4444" fill-opacity="0.85"/>
+                                <circle cx="40.5" cy="23" r="3.5" fill="#F59E0B" fill-opacity="0.85"/>
+                            </svg>
+                        </div>
+                        <span class="tab-label font-semibold text-sm text-slate-600 group-hover:text-slate-900">Credit / Debit</span>
+                        <span class="text-[11px] text-slate-400 mt-0.5">Visa, Mastercard, Amex</span>
+                    </button>
+
+                    <!-- Box 2: Bank Transfer -->
+                    <button type="button" role="tab" id="tab-bank" aria-selected="true" aria-controls="panel-bank" onclick="switchPaymentMethod('bank')"
+                        class="payment-box active group flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl border-2 border-brand-blue bg-blue-50/30 shadow-sm transition-all duration-200 cursor-pointer focus:outline-none">
+                        <div class="w-12 h-10 mb-2.5 flex items-center justify-center transition-transform group-hover:scale-105">
+                            <svg class="w-11 h-10" viewBox="0 0 48 42" fill="none">
+                                <path d="M24 4L5 14H43L24 4Z" fill="#64748B"/>
+                                <circle cx="24" cy="10.5" r="4" fill="#38BDF8"/>
+                                <text x="24" y="12.5" text-anchor="middle" fill="#0F172A" font-size="6" font-weight="bold">$</text>
+                                <rect x="8" y="14" width="32" height="2.5" fill="#94A3B8"/>
+                                <rect x="11" y="16.5" width="4" height="15" fill="#CBD5E1"/>
+                                <rect x="18.5" y="16.5" width="4" height="15" fill="#CBD5E1"/>
+                                <rect x="25.5" y="16.5" width="4" height="15" fill="#CBD5E1"/>
+                                <rect x="33" y="16.5" width="4" height="15" fill="#CBD5E1"/>
+                                <rect x="7" y="31.5" width="34" height="3" rx="1" fill="#94A3B8"/>
+                                <rect x="4" y="34.5" width="40" height="3.5" rx="1.5" fill="#64748B"/>
+                            </svg>
+                        </div>
+                        <span class="tab-label font-bold text-sm text-brand-blue">Bank Transfer</span>
+                        <span class="text-[11px] text-brand-blue font-medium mt-0.5">Equity Bank Kenya</span>
+                    </button>
+
+                    <!-- Box 3: M-Pesa / Paybill (Automatically switches donation currency to KSH) -->
+                    <button type="button" role="tab" id="tab-mpesa" aria-selected="false" aria-controls="panel-mpesa" onclick="switchPaymentMethod('mpesa')"
+                        class="payment-box group flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-green transition-all duration-200 cursor-pointer focus:outline-none">
+                        <div class="w-full h-10 mb-2.5 flex items-center justify-center transition-transform group-hover:scale-105">
+                            <div class="flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 py-1 shadow-sm">
+                                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#00A650] text-white font-black text-sm">M</span>
+                                <span class="text-2xl font-extrabold tracking-tight text-[#00A650]">PESA</span>
+                            </div>
+                        </div>
+                        <span class="tab-label font-semibold text-sm text-slate-600 group-hover:text-slate-900">M-Pesa Paybill</span>
+                        <span class="text-[11px] text-brand-greenDark font-semibold mt-0.5">Safaricom • Paybill 247247 • KSH</span>
+                    </button>
+
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- PANEL 1: DIRECT BANK TRANSFER                             -->
+                <!-- ========================================================= -->
+                <div id="panel-bank" role="tabpanel" aria-labelledby="tab-bank" class="transition-all duration-300">
+                    <div class="bg-brand-skyCard border border-brand-skyBorder rounded-2xl p-5 sm:p-7 shadow-inner">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-sky-200/70">
+                            <div>
+                                <h4 class="text-lg sm:text-xl font-bold text-brand-tealDark tracking-tight">
+                                    Direct Bank Transfer Account Details
+                                </h4>
+                                <p class="text-xs text-slate-600 mt-0.5">BANK TRANSFER – EQUITY BANK KENYA</p>
+                            </div>
+                            <button type="button" onclick="copyAllBankDetails()" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-sky-50 text-brand-tealDark border border-sky-200 px-3 py-2 rounded-xl shadow-xs transition-all active:scale-95">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copy All Details</span>
+                            </button>
+                        </div>
+
+                        <!-- Two-Column Label / Value Layout matching sample image -->
+                        <dl class="space-y-3.5 text-sm sm:text-[15px]">
+                            
+                            <!-- Account Name -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-start sm:items-center py-1 border-b border-sky-100/80 pb-2.5">
+                                <dt class="sm:col-span-5 font-semibold text-slate-800">Account Name</dt>
+                                <dd class="sm:col-span-7 flex items-center justify-between gap-2 text-slate-700 font-medium">
+                                    <span>SwissAid Connect Foundation</span>
+                                    <button type="button" onclick="copyField('SwissAid Connect Foundation', this)" class="copy-btn text-slate-400 hover:text-brand-indigo p-1.5 rounded-lg hover:bg-white transition-colors shrink-0" title="Copy Account Name">
+                                        <i class="fa-regular fa-copy text-xs"></i>
+                                    </button>
+                                </dd>
+                            </div>
+
+                            <!-- Bank -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-start sm:items-center py-1 border-b border-sky-100/80 pb-2.5">
+                                <dt class="sm:col-span-5 font-semibold text-slate-800">Bank</dt>
+                                <dd class="sm:col-span-7 flex items-center justify-between gap-2 text-slate-700 font-medium">
+                                    <span>Equity Bank Kenya</span>
+                                    <button type="button" onclick="copyField('Equity Bank Kenya', this)" class="copy-btn text-slate-400 hover:text-brand-indigo p-1.5 rounded-lg hover:bg-white transition-colors shrink-0" title="Copy Bank Name">
+                                        <i class="fa-regular fa-copy text-xs"></i>
+                                    </button>
+                                </dd>
+                            </div>
+
+                            <!-- Account Number -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-start sm:items-center py-1 border-b border-sky-100/80 pb-2.5">
+                                <dt class="sm:col-span-5 font-semibold text-slate-800">Account Number</dt>
+                                <dd class="sm:col-span-7 flex items-center justify-between gap-2">
+                                    <span class="font-mono font-bold text-slate-900 bg-white px-2.5 py-1 rounded-lg border border-sky-200/80 tracking-wide">0220187480186</span>
+                                    <button type="button" onclick="copyField('0220187480186', this)" class="copy-btn inline-flex items-center gap-1 text-xs font-semibold text-brand-indigo bg-white hover:bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition-colors shrink-0" title="Copy Account Number">
+                                        <i class="fa-regular fa-copy"></i> <span>Copy</span>
+                                    </button>
+                                </dd>
+                            </div>
+
+                            <!-- SWIFT/BIC -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-start sm:items-center py-1 border-b border-sky-100/80 pb-2.5">
+                                <dt class="sm:col-span-5 font-semibold text-slate-800">SWIFT/BIC</dt>
+                                <dd class="sm:col-span-7 flex items-center justify-between gap-2">
+                                    <span class="font-mono font-bold text-slate-900">EQBLKENAXXX</span>
+                                    <button type="button" onclick="copyField('EQBLKENAXXX', this)" class="copy-btn inline-flex items-center gap-1 text-xs font-semibold text-brand-indigo bg-white hover:bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition-colors shrink-0" title="Copy SWIFT/BIC">
+                                        <i class="fa-regular fa-copy"></i> <span>Copy</span>
+                                    </button>
+                                </dd>
+                            </div>
+
+                            <!-- Branch -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-start sm:items-center py-1 border-b border-sky-100/80 pb-2.5">
+                                <dt class="sm:col-span-5 font-semibold text-slate-800">Branch</dt>
+                                <dd class="sm:col-span-7 flex items-center justify-between gap-2 text-slate-700">
+                                    <span>Murang'a Branch</span>
+                                    <button type="button" onclick="copyField('Murang\'a Branch', this)" class="copy-btn text-slate-400 hover:text-brand-indigo p-1.5 rounded-lg hover:bg-white transition-colors shrink-0" title="Copy Branch">
+                                        <i class="fa-regular fa-copy text-xs"></i>
+                                    </button>
+                                </dd>
+                            </div>
+
+                            <!-- Branch Code -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-start sm:items-center py-1 border-b border-sky-100/80 pb-2.5">
+                                <dt class="sm:col-span-5 font-semibold text-slate-800">Branch Code</dt>
+                                <dd class="sm:col-span-7 flex items-center justify-between gap-2 text-slate-700 font-mono">
+                                    <span>022</span>
+                                    <button type="button" onclick="copyField('022', this)" class="copy-btn text-slate-400 hover:text-brand-indigo p-1.5 rounded-lg hover:bg-white transition-colors shrink-0" title="Copy Branch Code">
+                                        <i class="fa-regular fa-copy text-xs"></i>
+                                    </button>
+                                </dd>
+                            </div>
+
+                            <!-- Bank Code -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-start sm:items-center py-1 border-b border-sky-100/80 pb-2.5">
+                                <dt class="sm:col-span-5 font-semibold text-slate-800">Bank Code</dt>
+                                <dd class="sm:col-span-7 flex items-center justify-between gap-2 text-slate-700 font-mono">
+                                    <span>68</span>
+                                    <button type="button" onclick="copyField('68', this)" class="copy-btn text-slate-400 hover:text-brand-indigo p-1.5 rounded-lg hover:bg-white transition-colors shrink-0" title="Copy Bank Code">
+                                        <i class="fa-regular fa-copy text-xs"></i>
+                                    </button>
+                                </dd>
+                            </div>
+
+                            <!-- Branch Location -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-start py-1 border-b border-sky-100/80 pb-2.5">
+                                <dt class="sm:col-span-5 font-semibold text-slate-800">Branch Location</dt>
+                                <dd class="sm:col-span-7 flex items-start justify-between gap-2 text-slate-700 leading-relaxed">
+                                    <span>CDM Centenary Building, Uhuru Highway, Murang'a Town, Kenya</span>
+                                    <button type="button" onclick="copyField('CDM Centenary Building, Uhuru Highway, Murang\'a Town, Kenya', this)" class="copy-btn text-slate-400 hover:text-brand-indigo p-1.5 rounded-lg hover:bg-white transition-colors shrink-0" title="Copy Branch Location">
+                                        <i class="fa-regular fa-copy text-xs"></i>
+                                    </button>
+                                </dd>
+                            </div>
+
+                            <!-- Payment Reference -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-start sm:items-center pt-1">
+                                <dt class="sm:col-span-5 font-semibold text-slate-800">Payment Reference</dt>
+                                <dd class="sm:col-span-7 flex items-center justify-between gap-2">
+                                    <span class="font-mono font-bold text-brand-tealDark bg-sky-100/80 px-2.5 py-1 rounded-lg border border-sky-200">DONATION</span>
+                                    <button type="button" onclick="copyField('DONATION', this)" class="copy-btn inline-flex items-center gap-1 text-xs font-semibold text-brand-indigo bg-white hover:bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition-colors shrink-0" title="Copy Payment Reference">
+                                        <i class="fa-regular fa-copy"></i> <span>Copy</span>
+                                    </button>
+                                </dd>
+                            </div>
+
+                        </dl>
+
+                        <p class="mt-5 pt-4 border-t border-sky-200/70 text-xs text-slate-600 leading-relaxed">
+                            Please include <strong>DONATION</strong> in your payment reference when initiating your wire or local EFT transfer so our finance team can immediately allocate your contribution.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- PANEL 2: M-PESA / PAYBILL DETAILS (IN KSH)                -->
+                <!-- ========================================================= -->
+                <div id="panel-mpesa" role="tabpanel" aria-labelledby="tab-mpesa" class="hidden transition-all duration-300">
+                    <div class="mpesa-card overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
+                        <!-- Familiar Safaricom M-PESA card header -->
+                        <div class="bg-[#00A650] px-5 py-5 sm:px-7 sm:py-6 text-white">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#00A650] text-xl font-black shadow-sm">M</span>
+                                    <div>
+                                        <div class="text-2xl font-extrabold tracking-tight">M-PESA</div>
+                                        <p class="text-xs sm:text-sm font-medium text-white/90">Paybill donation</p>
+                                    </div>
+                                </div>
+                                <span class="rounded-full border border-white/40 bg-white/15 px-3 py-1.5 text-xs font-bold tracking-wide">KSH</span>
+                            </div>
+                            <p class="mt-4 text-sm text-white/95">Instant mobile money transfer in Kenyan Shillings</p>
+                        </div>
+
+                        <div class="p-5 sm:p-7">
+                            <div class="mb-5 flex items-center justify-between gap-3">
+                                <div>
+                                    <h4 class="text-lg font-bold tracking-tight text-slate-900">M-Pesa Paybill Donation Details</h4>
+                                    <p class="mt-1 text-xs text-slate-500">Payment method: <strong class="text-slate-700">M-Pesa Paybill (Equity Bank)</strong></p>
+                                </div>
+                                <span class="shrink-0 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800">Currency: KSH</span>
+                            </div>
+
+                            <div class="mb-5 rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
+                                <div class="text-xs font-semibold uppercase tracking-wider text-emerald-800">Currency &amp; Amount</div>
+                                <div class="mt-1 flex flex-wrap items-baseline gap-2">
+                                    <span id="mpesa-selected-ksh" class="text-2xl font-extrabold tracking-tight text-slate-900">KSH 5,000</span>
+                                    <span class="text-xs text-slate-600">Kenyan Shillings (KSH)</span>
+                                </div>
+                            </div>
+
+                            <!-- Dedicated Paybill details card -->
+                            <div class="overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-sm">
+                                <div class="flex items-center justify-between gap-3 bg-[#00A650] px-4 py-3.5 text-white sm:px-5">
+                                    <div class="flex items-center gap-3">
+                                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-sm font-black text-[#00A650]">P</span>
+                                        <div>
+                                            <div class="text-base font-extrabold tracking-wide">PAYBILL</div>
+                                            <div class="text-[11px] font-medium text-white/90">Equity Bank · Donation payment</div>
+                                        </div>
+                                    </div>
+                                    <span class="rounded-full border border-white/40 bg-white/15 px-2.5 py-1 text-[10px] font-bold tracking-wider">KSH</span>
+                                </div>
+                                <div class="space-y-3 bg-emerald-50/40 p-3.5 sm:p-4">
+                                    <div class="mpesa-detail-row">
+                                        <div><div class="text-xs font-semibold text-slate-500">Paybill Number</div><div class="mt-1 font-mono text-xl font-extrabold tracking-wide text-slate-900">247247</div></div>
+                                        <button type="button" onclick="copyField('247247', this)" class="mpesa-copy-btn"><i class="fa-regular fa-copy"></i><span>Copy Paybill</span></button>
+                                    </div>
+                                    <div class="mpesa-detail-row">
+                                        <div><div class="text-xs font-semibold text-slate-500">Account Number</div><div class="mt-1 font-mono text-xl font-extrabold tracking-wide text-slate-900">0220187480186</div></div>
+                                        <button type="button" onclick="copyField('0220187480186', this)" class="mpesa-copy-btn"><i class="fa-regular fa-copy"></i><span>Copy Account</span></button>
+                                    </div>
+                                    <div class="mpesa-detail-row">
+                                        <div><div class="text-xs font-semibold text-slate-500">Reference</div><div class="mt-1 font-mono text-xl font-extrabold tracking-wide text-slate-900">9</div></div>
+                                        <button type="button" onclick="copyField('9', this)" class="mpesa-copy-btn"><i class="fa-regular fa-copy"></i><span>Copy Ref</span></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                                <h5 class="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-800"><i class="fa-solid fa-list-check text-[#00A650]"></i> How to pay</h5>
+                                <ol class="list-decimal list-inside space-y-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
+                                    <li>Open <strong>M-PESA</strong> and select <strong>Lipa na M-PESA</strong>, then <strong>Pay Bill</strong>.</li>
+                                    <li>Enter Business Number: <strong class="font-mono">247247</strong>.</li>
+                                    <li>Enter Account Number: <strong class="font-mono">0220187480186</strong>.</li>
+                                    <li>Enter the donation amount in KSH (e.g. <strong id="mpesa-step-amount" class="font-mono">5000</strong>), then enter your M-PESA PIN and confirm.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- PANEL 3: CREDIT / DEBIT INTERNATIONAL CARD FORM           -->
+                <!-- ========================================================= -->
+                <div id="panel-card" role="tabpanel" aria-labelledby="tab-card" class="hidden transition-all duration-300">
+                    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-7">
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-amber-700 shadow-sm">
+                                <i class="fa-regular fa-credit-card text-xl"></i>
+                            </span>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900">Card donations are coming soon</h4>
+                                <p class="mt-1 text-sm leading-relaxed text-slate-700">
+                                    Secure card payments are not currently enabled on this portal. Please use the bank transfer or M-Pesa options below. We will never ask you to enter or share your card number, expiry date or security code on this page.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Optional Donor Email for Receipt -->
+            <section class="pt-1">
+                <label for="donor-email" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Email Address for Donation Acknowledgment & Receipt <span class="text-slate-400 font-normal">(Optional)</span>
+                </label>
+                <div class="relative">
+                    <i class="fa-regular fa-envelope text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+                    <input type="email" id="donor-email" placeholder="you@example.com" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-brand-blue focus:ring-2 focus:ring-blue-100 focus:outline-none text-sm transition-all">
+                </div>
+            </section>
+
+            <!-- Primary CTA Button -->
+            <div>
+                <button type="button" id="main-cta-btn" onclick="handleDonationSubmit()" class="w-full py-4 px-6 rounded-2xl bg-brand-blue hover:bg-brand-blueDark active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-blue-200 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="cta-text">I Have Completed My Bank Transfer (CHF 100)</span>
+                </button>
+                <p class="text-center text-xs text-slate-400 mt-3 flex items-center justify-center gap-2 flex-wrap">
+                    <span><i class="fa-solid fa-shield-heart text-slate-400 mr-1"></i>Use official payment channels</span>
+                    <span>&bull;</span>
+                    <span>Connecting communities, Empowering lives</span>
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification for Copy Feedback -->
+    <div id="copy-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5">
+            <i class="fa-solid fa-check-circle text-emerald-400 text-sm"></i>
+            <span id="copy-toast-msg">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Thank You Confirmation Modal -->
+    <div id="thank-you-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-100 transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Thank You for Your Support!</h3>
+            <p id="modal-summary-text" class="text-sm text-slate-600 leading-relaxed mb-6">
+                Thank you for supporting <strong>SwissAid Connect Foundation</strong>. This message is an acknowledgment of your confirmation only; it does not verify or receipt a payment.
+            </p>
+            <div class="bg-slate-50 rounded-2xl p-4 text-left text-xs text-slate-600 space-y-1.5 mb-6 border border-slate-200/70">
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Beneficiary:</span>
+                    <span class="font-bold text-slate-800">SwissAid Connect Foundation</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Method:</span>
+                    <span id="modal-method" class="font-semibold text-slate-800">Bank Transfer (Equity Bank)</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Amount:</span>
+                    <span id="modal-amount" class="font-bold text-brand-blue">CHF 100 (One-Time)</span>
+                </div>
+            </div>
+            <button type="button" onclick="closeThankYouModal()" class="w-full py-3.5 px-5 rounded-xl bg-brand-blue hover:bg-brand-blueDark text-white font-semibold text-sm transition-colors cursor-pointer">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Currency Configurations (CHF/USD for Card & Bank, KSH automatically for M-Pesa)
+        const currencyConfigs = {
+            CHF: {
+                symbol: 'CHF ',
+                presets: [25, 50, 100, 250],
+                defaultAmount: 100,
+                popular: 100,
+                impacts: {
+                    25: "<strong>CHF 25</strong> provides clean drinking water and hygiene supplies for a child for an entire month.",
+                    50: "<strong>CHF 50</strong> supplies nutritious meals and educational materials for two students.",
+                    100: "<strong>CHF 100</strong> provides essential medical supplies and clean water kits for a family for 3 months.",
+                    250: "<strong>CHF 250</strong> supports community health outreach and sustainable livelihood training."
+                }
+            },
+            USD: {
+                symbol: '$',
+                presets: [25, 50, 100, 250],
+                defaultAmount: 100,
+                popular: 100,
+                impacts: {
+                    25: "<strong>$25</strong> provides clean drinking water and hygiene supplies for a child for an entire month.",
+                    50: "<strong>$50</strong> supplies nutritious meals and educational materials for two students.",
+                    100: "<strong>$100</strong> provides essential medical supplies and clean water kits for a family for 3 months.",
+                    250: "<strong>$250</strong> supports community health outreach and sustainable livelihood training."
+                }
+            },
+            KSH: {
+                symbol: 'KSH ',
+                presets: [1000, 2500, 5000, 10000],
+                defaultAmount: 5000,
+                popular: 5000,
+                impacts: {
+                    1000: "<strong>KSH 1,000</strong> provides clean drinking water and basic hygiene supplies for a child.",
+                    2500: "<strong>KSH 2,500</strong> supplies nutritious meals and school learning materials for a student.",
+                    5000: "<strong>KSH 5,000</strong> provides essential medical supplies and clean water kits for a family.",
+                    10000: "<strong>KSH 10,000</strong> supports community health outreach and sustainable livelihood training."
+                }
+            }
+        };
+
+        // Application State
+        let state = {
+            currency: 'CHF',
+            amount: 100,
+            frequency: 'once', // 'once' or 'monthly'
+            paymentMethod: 'bank' // 'card', 'bank', 'mpesa'
+        };
+
+        // Format currency cleanly (e.g. "KSH 5,000" or "$100" or "CHF 100")
+        function formatMoney(curr, val) {
+            const cfg = currencyConfigs[curr];
+            return `${cfg.symbol}${Number(val).toLocaleString()}`;
+        }
+
+        // Render Preset Amount Buttons for Active Currency
+        function renderAmountPresets() {
+            const grid = document.getElementById('amount-presets-grid');
+            const cfg = currencyConfigs[state.currency];
+            const isKsh = state.currency === 'KSH';
+
+            let html = cfg.presets.map(val => {
+                const isSelected = state.amount === val;
+                const isPopular = val === cfg.popular;
+                const activeClasses = isSelected
+                    ? (isKsh ? 'border-brand-green bg-emerald-50/60 text-brand-greenDark' : 'border-brand-blue bg-blue-50/60 text-brand-blue')
+                    : 'border-slate-200 hover:border-blue-300 text-slate-700';
+                const badgeColor = isKsh ? 'text-brand-green' : 'text-brand-blue';
+
+                return `
+                    <button type="button" onclick="selectAmount(${val})" class="amount-btn py-2.5 px-2.5 rounded-2xl border-2 ${activeClasses} font-bold text-sm sm:text-base transition-all text-center flex flex-col items-center justify-center min-h-[54px] cursor-pointer">
+                        <span>${formatMoney(state.currency, val)}</span>
+                        ${isPopular ? `<span class="block text-[9px] font-bold ${badgeColor} uppercase tracking-wider mt-0.5">Most Popular</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            // Custom Amount Input Box
+            const customVal = !cfg.presets.includes(state.amount) && state.amount > 0 ? state.amount : '';
+            html += `
+                <div class="col-span-2 sm:col-span-1 relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">${cfg.symbol.trim()}</span>
+                    <input type="number" id="custom-amount" min="1" value="${customVal}" placeholder="Custom" oninput="handleCustomAmount(this.value)" class="w-full h-full min-h-[54px] ${isKsh ? 'pl-11' : 'pl-9'} pr-2.5 rounded-2xl border-2 border-slate-200 focus:border-brand-blue focus:outline-none font-bold text-slate-800 text-sm transition-all" aria-label="Custom donation amount in ${state.currency}">
+                </div>
+            `;
+
+            grid.innerHTML = html;
+            updateImpactCaption();
+            syncMpesaAmountDisplay();
+        }
+
+        // Update Currency (CHF, USD, KSH)
+        function setCurrency(curr, keepCustom = false) {
+            state.currency = curr;
+            const cfg = currencyConfigs[curr];
+
+            // Update currency toggle buttons
+            ['CHF', 'USD', 'KSH'].forEach(c => {
+                const btn = document.getElementById(`curr-${c}`);
+                if (c === curr) {
+                    btn.className = c === 'KSH'
+                        ? "curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-greenDark shadow-sm transition-all"
+                        : "curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-blue shadow-sm transition-all";
+                } else {
+                    btn.className = "curr-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all";
+                }
+            });
+
+            if (!keepCustom) {
+                state.amount = cfg.defaultAmount;
+            }
+
+            const subtitle = document.getElementById('currency-subtitle');
+            subtitle.textContent = curr === 'KSH'
+                ? 'Amounts shown in Kenyan Shillings (KSH) for M-Pesa / local giving'
+                : `Select frequency, currency (${curr}), and donation tier`;
+
+            renderAmountPresets();
+            updateCTA();
+        }
+
+        // Update Frequency (One-Time vs Monthly)
+        function setFrequency(freq) {
+            state.frequency = freq;
+            const onceBtn = document.getElementById('freq-once');
+            const monthlyBtn = document.getElementById('freq-monthly');
+
+            if (freq === 'once') {
+                onceBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all";
+                monthlyBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1";
+            } else {
+                monthlyBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all flex items-center gap-1";
+                onceBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all";
+            }
+            updateCTA();
+        }
+
+        // Select Preset Amount
+        function selectAmount(val) {
+            state.amount = val;
+            renderAmountPresets();
+            updateCTA();
+        }
+
+        // Handle Custom Amount Input
+        function handleCustomAmount(val) {
+            const num = parseFloat(val);
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.classList.remove('border-brand-blue', 'bg-blue-50/60', 'text-brand-blue', 'border-brand-green', 'bg-emerald-50/60', 'text-brand-greenDark');
+                btn.classList.add('border-slate-200', 'text-slate-700');
+            });
+
+            if (!isNaN(num) && num > 0) {
+                state.amount = num;
+            } else {
+                state.amount = 0;
+            }
+            updateImpactCaption();
+            syncMpesaAmountDisplay();
+            updateCTA();
+        }
+
+        function updateImpactCaption() {
+            const cfg = currencyConfigs[state.currency];
+            const caption = document.getElementById('impact-caption').querySelector('span');
+            if (state.amount > 0) {
+                caption.innerHTML = cfg.impacts[state.amount] || `<strong>${formatMoney(state.currency, state.amount)}</strong> directly supports SwissAid Connect Foundation's community projects.`;
+            } else {
+                caption.innerHTML = `Enter your preferred contribution amount in <strong>${state.currency}</strong> above.`;
+            }
+        }
+
+        function syncMpesaAmountDisplay() {
+            const kshLabel = document.getElementById('mpesa-selected-ksh');
+            const stepAmt = document.getElementById('mpesa-step-amount');
+            const amt = state.amount > 0 ? state.amount : 5000;
+            if (kshLabel) kshLabel.textContent = `KSH ${Number(amt).toLocaleString()}`;
+            if (stepAmt) stepAmt.textContent = Number(amt).toLocaleString();
+        }
+
+        // Switch Between the 3 Payment Boxes
+        function switchPaymentMethod(method) {
+            state.paymentMethod = method;
+
+            // Automatically switch currency to KSH when M-Pesa is selected
+            if (method === 'mpesa' && state.currency !== 'KSH') {
+                setCurrency('KSH');
+                showToast('Donation currency switched to KSH for M-Pesa');
+            } else if (method !== 'mpesa' && state.currency === 'KSH') {
+                // Switch back to CHF when leaving M-Pesa for international Card/Bank
+                setCurrency('CHF');
+            }
+
+            const methods = ['card', 'bank', 'mpesa'];
+            methods.forEach(m => {
+                const tab = document.getElementById(`tab-${m}`);
+                const panel = document.getElementById(`panel-${m}`);
+                const label = tab.querySelector('.tab-label');
+
+                if (m === method) {
+                    tab.setAttribute('aria-selected', 'true');
+                    panel.classList.remove('hidden');
+                    if (m === 'mpesa') {
+                        tab.className = "payment-box active group flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl border-2 border-brand-green bg-emerald-50/40 shadow-sm transition-all duration-200 cursor-pointer focus:outline-none";
+                        label.className = "tab-label font-bold text-sm text-brand-greenDark";
+                    } else {
+                        tab.className = "payment-box active group flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl border-2 border-brand-blue bg-blue-50/30 shadow-sm transition-all duration-200 cursor-pointer focus:outline-none";
+                        label.className = "tab-label font-bold text-sm text-brand-blue";
+                    }
+                } else {
+                    tab.setAttribute('aria-selected', 'false');
+                    panel.classList.add('hidden');
+                    tab.className = "payment-box group flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 transition-all duration-200 cursor-pointer focus:outline-none";
+                    label.className = "tab-label font-semibold text-sm text-slate-600 group-hover:text-slate-900";
+                }
+            });
+
+            updateCTA();
+        }
+
+        // Update Main CTA Text and Styling
+        function updateCTA() {
+            const ctaBtn = document.getElementById('main-cta-btn');
+            const ctaText = document.getElementById('cta-text');
+            const amountStr = state.amount > 0 ? formatMoney(state.currency, state.amount) : '';
+            const freqStr = state.frequency === 'monthly' ? '/mo' : '';
+
+            if (state.paymentMethod === 'bank') {
+                ctaBtn.className = "w-full py-4 px-6 rounded-2xl bg-brand-blue hover:bg-brand-blueDark active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-blue-200 transition-all flex items-center justify-center gap-2.5 cursor-pointer";
+                ctaText.textContent = amountStr ? `I Have Completed My Bank Transfer (${amountStr}${freqStr})` : `I Have Completed My Bank Transfer`;
+            } else if (state.paymentMethod === 'mpesa') {
+                ctaBtn.className = "w-full py-4 px-6 rounded-2xl bg-brand-green hover:bg-brand-greenDark active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-emerald-200 transition-all flex items-center justify-center gap-2.5 cursor-pointer";
+                ctaText.textContent = amountStr ? `I Have Sent via M-Pesa Paybill (${amountStr}${freqStr})` : `I Have Sent via M-Pesa Paybill (KSH)`;
+            } else {
+                ctaBtn.className = "w-full py-4 px-6 rounded-2xl bg-brand-blue hover:bg-brand-blueDark active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-blue-200 transition-all flex items-center justify-center gap-2.5 cursor-pointer";
+                ctaText.textContent = 'Card donations are not yet available';
+            }
+        }
+
+        // Copy Helper (using execCommand fallback for reliable iframe clipboard support)
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied: ${text}`);
+            } catch (err) {
+                showToast('Unable to copy automatically');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyField(value, btn) {
+            copyToClipboard(value);
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-check text-emerald-600"></i>`;
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 1500);
+        }
+
+        function copyAllBankDetails() {
+            const fullDetails = `BANK TRANSFER – EQUITY BANK KENYA
+Account Name: SwissAid Connect Foundation
+Bank: Equity Bank Kenya
+Account Number: 0220187480186
+SWIFT/BIC: EQBLKENAXXX
+Branch: Murang'a Branch
+Branch Code: 022
+Bank Code: 68
+Branch Location: CDM Centenary Building, Uhuru Highway, Murang'a Town, Kenya
+Payment Reference: DONATION`;
+            copyToClipboard(fullDetails);
+            showToast('All Equity Bank transfer details copied!');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('copy-toast');
+            document.getElementById('copy-toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Card Input Formatting Helpers
+        function formatCardNumber(input) {
+            let v = input.value.replace(/\D/g, '').substring(0, 16);
+            input.value = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+        }
+
+        function formatExpiry(input) {
+            let v = input.value.replace(/\D/g, '').substring(0, 4);
+            if (v.length >= 3) {
+                input.value = v.substring(0, 2) + '/' + v.substring(2);
+            } else {
+                input.value = v;
+            }
+        }
+
+        // Handle Submission & Show Thank-You Modal
+        function handleDonationSubmit() {
+            if (state.paymentMethod === 'card') {
+                showToast('Card payments are not yet available. Please choose Bank Transfer or M-Pesa.');
+                return;
+            }
+            if (!(state.amount > 0) || !Number.isFinite(Number(state.amount))) {
+                showToast('Please enter a valid donation amount.');
+                return;
+            }
+
+            const methodNames = {
+                bank: 'Bank Transfer (Equity Bank Kenya)',
+                mpesa: 'M-Pesa Paybill (247247 • Ref: 9 • KSH)',
+                card: 'Credit / Debit Card'
+            };
+
+            const amountDisplay = state.amount > 0 ? formatMoney(state.currency, state.amount) : `Custom Gift (${state.currency})`;
+            const freqDisplay = state.frequency === 'monthly' ? 'Monthly' : 'One-Time';
+
+            document.getElementById('modal-method').textContent = methodNames[state.paymentMethod];
+            document.getElementById('modal-amount').textContent = `${amountDisplay} (${freqDisplay})`;
+
+            const modal = document.getElementById('thank-you-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeThankYouModal() {
+            const modal = document.getElementById('thank-you-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initialize default state on load
+        renderAmountPresets();
+        updateCTA();
+    </script>
+</body>
+</html>
