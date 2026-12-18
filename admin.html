@@ -145,6 +145,18 @@ input, textarea{
     <p id="evStatus" class="small"></p>
   </div>
 
+
+
+<div class="card">
+  <h3>Contact Messages</h3>
+
+  <button id="loadMessages" class="btn">Load Messages</button>
+  <p id="messagesStatus" class="small"></p>
+
+  <div id="messagesList"></div>
+</div>
+
+  
    <div class="card">
     <h3>Admin Tools</h3>
     <p class="small">Whitelisted admins are stored in Realtime DB at <code>/admins/{uid}: true</code></p>
@@ -153,11 +165,81 @@ input, textarea{
 
 </main>
 
+
+
+
+
+  
 <!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const supabaseClient = window.supabase.createClient(
+  "https://hhtplinfcdwgahlhurhx.supabase.co",
+  "sb_publishable_cOXipkG4wSKIkIHwkP04JA_KunvG7T5"
+);
+
+document.getElementById("loadMessages").addEventListener("click", loadMessages);
+
+async function loadMessages() {
+  const list = document.getElementById("messagesList");
+  const status = document.getElementById("messagesStatus");
+
+  status.textContent = "Loading messages...";
+  list.innerHTML = "";
+
+  const { data, error } = await supabaseClient
+    .from("swissaid_contact_messages")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    status.textContent = "Unable to load messages: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    status.textContent = "No contact messages found.";
+    return;
+  }
+
+  status.textContent = data.length + " message(s) found.";
+
+  data.forEach(message => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "border:1px solid #e2e8f0;padding:16px;border-radius:10px;margin-top:14px;background:#f8fafc;";
+
+    const heading = document.createElement("h3");
+    heading.textContent = message.full_name;
+
+    const email = document.createElement("p");
+    email.textContent = "Email: " + message.email;
+
+    const subject = document.createElement("p");
+    subject.textContent = "Subject: " + message.subject;
+
+    const content = document.createElement("p");
+    content.textContent = message.message;
+    content.style.whiteSpace = "pre-wrap";
+
+    const date = document.createElement("p");
+    date.className = "small";
+    date.textContent = "Received: " +
+      (message.created_at ? new Date(message.created_at).toLocaleString() : "");
+
+    card.append(heading, email, subject, content, date);
+    list.appendChild(card);
+  });
+}
+</script>
+  
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyAQNayCzqw8NwIRaky4o21TPMXvL1ED5Mc",
