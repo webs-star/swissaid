@@ -220,7 +220,7 @@
 
                 <p id="impact-caption" class="text-xs text-slate-600 bg-slate-50 border border-slate-200/70 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
                     <i class="fa-solid fa-sparkles text-brand-green"></i>
-                    <span><strong>CHF 100</strong> provides essential medical supplies and clean water kits for a family for 3 months.</span>
+                    <span><strong>CHF 100</strong> provides essential Feeding programmes and clean water kits for a family for 3 months.</span>
                 </p>
 
                 <div id="kes-equivalent" class="hidden mt-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3">
@@ -417,7 +417,7 @@
 
                             <!-- Branch Location -->
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-start py-1 border-b border-sky-100/80 pb-2.5">
-                                <dt class="sm:col-span-5 font-semibold text-slate-800">Branch Adress</dt>
+                                <dt class="sm:col-span-5 font-semibold text-slate-800">Branch Address</dt>
                                 <dd class="sm:col-span-7 flex items-start justify-between gap-2 text-slate-700 leading-relaxed">
                                     <span>CDM Centenary Building, Uhuru Highway, Murang'a Town, Kenya</span>
                                     <button type="button" onclick="copyField('CDM Centenary Building, Uhuru Highway, Murang\'a Town, Kenya', this)" class="copy-btn text-slate-400 hover:text-brand-indigo p-1.5 rounded-lg hover:bg-white transition-colors shrink-0" title="Copy Branch Location">
@@ -602,7 +602,7 @@
     </div>
 
     <p class="text-center text-xs text-slate-400 mt-3 flex items-center justify-center gap-2 flex-wrap">
-        <span><i class="fa-solid fa-shield-heart text-slate-400 mr-1"></i>Use official payment channels</span>
+        <span><i class="fa-solid fa-shield-heart text-slate-400 mr-1"></i>Use official Donations channels</span>
         <span>&bull;</span>
         <span>Connecting communities, Empowering lives</span>
     </p>
@@ -889,7 +889,7 @@ async function updateKesEquivalent() {
             html += `
                 <div class="col-span-2 sm:col-span-1 relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">${cfg.symbol.trim()}</span>
-                    <input type="number" id="custom-amount" min="1" value="${customVal}" placeholder="OtherAmount" oninput="handleCustomAmount(this.value)" class="w-full h-full min-h-[54px] ${isKsh ? 'pl-11' : 'pl-9'} pr-2.5 rounded-2xl border-2 border-slate-200 focus:border-brand-blue focus:outline-none font-bold text-slate-800 text-sm transition-all" aria-label="Custom donation amount in ${state.currency}">
+                    <input type="number" id="custom-amount" min="1" value="${customVal}" placeholder="Other Amount" oninput="handleCustomAmount(this.value)" class="w-full h-full min-h-[54px] ${isKsh ? 'pl-11' : 'pl-9'} pr-1 rounded-2xl border-2 border-slate-200 focus:border-brand-blue focus:outline-none font-bold text-slate-800 text-sm transition-all" aria-label="Custom donation amount in ${state.currency}">
                 </div>
             `;
 
