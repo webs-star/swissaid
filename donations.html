@@ -886,12 +886,12 @@ async function updateKesEquivalent() {
 
             // Custom Amount Input Box
             const customVal = !cfg.presets.includes(state.amount) && state.amount > 0 ? state.amount : '';
-            html += `
-                <div class="col-span-2 sm:col-span-1 relative">
-                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">${cfg.symbol.trim()}</span>
-                    <input type="number" id="custom-amount" min="1" value="${customVal}" placeholder="Other Amount" oninput="handleCustomAmount(this.value)" class="w-full h-full min-h-[54px] ${isKsh ? 'pl-11' : 'pl-9'} pr-1 rounded-2xl border-2 border-slate-200 focus:border-brand-blue focus:outline-none font-bold text-slate-800 text-sm transition-all" aria-label="Custom donation amount in ${state.currency}">
-                </div>
-            `;
+           html += `
+    <div class="col-span-2 sm:col-span-1 relative">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">${cfg.symbol.trim()}</span>
+        <input type="number" id="custom-amount" min="1" value="${customVal}" placeholder="Other Amount" oninput="handleCustomAmount(this.value)" class="w-full h-full min-h-[54px] ${isKsh ? 'pl-11' : 'pl-9'} pr-1 rounded-2xl border-2 border-slate-200 focus:border-brand-blue focus:outline-none font-bold text-slate-800 text-[10px] transition-all" aria-label="Custom donation amount in ${state.currency}">
+    </div>
+`;
 
             grid.innerHTML = html;
             updateImpactCaption();
