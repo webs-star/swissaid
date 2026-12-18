@@ -222,6 +222,23 @@
                     <i class="fa-solid fa-sparkles text-brand-green"></i>
                     <span><strong>CHF 100</strong> provides essential medical supplies and clean water kits for a family for 3 months.</span>
                 </p>
+
+                <div id="kes-equivalent" class="hidden mt-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3">
+    <div class="flex items-center justify-between gap-3">
+        <div>
+            <p class="text-xs font-semibold text-blue-800">
+                Paystack payment equivalent
+            </p>
+            <p id="kes-equivalent-value" class="mt-1 text-xl font-extrabold text-blue-900">
+                Calculating...
+            </p>
+            <p id="kes-equivalent-note" class="mt-1 text-[11px] text-blue-700">
+                Estimated conversion to Kenyan Shillings.
+            </p>
+        </div>
+        <i class="fa-solid fa-arrow-right-arrow-left text-blue-500 text-xl"></i>
+    </div>
+</div>
             </section>
 
             <hr class="border-slate-100">
@@ -747,6 +764,90 @@
             }
         };
 
+
+
+// Exchange-rate cache for the KES estimate shown to donors.
+const kesRateCache = {};
+let kesDisplayRequest = 0;
+
+async function updateKesEquivalent() {
+    const box = document.getElementById('kes-equivalent');
+    const value = document.getElementById('kes-equivalent-value');
+    const note = document.getElementById('kes-equivalent-note');
+
+    const requestId = ++kesDisplayRequest;
+
+    if (state.paymentMethod !== 'card' ||
+        !['CHF', 'USD'].includes(state.currency)) {
+        box.classList.add('hidden');
+        return;
+    }
+
+    box.classList.remove('hidden');
+
+    if (!Number.isFinite(Number(state.amount)) || state.amount <= 0) {
+        value.textContent = 'Enter an amount';
+        note.textContent = 'Your KES equivalent will appear here.';
+        return;
+    }
+
+    value.textContent = 'Calculating...';
+    note.textContent = 'Checking the latest exchange rate.';
+
+    try {
+        let rateData = kesRateCache[state.currency];
+
+        if (!rateData) {
+            const response = await fetch(
+                `https://open.er-api.com/v6/latest/${state.currency}`
+            );
+
+            if (!response.ok) {
+                throw new Error('Exchange rate unavailable');
+            }
+
+            rateData = await response.json();
+
+            if (
+                rateData.result !== 'success' ||
+                !Number.isFinite(rateData.rates?.KES) ||
+                rateData.rates.KES <= 0
+            ) {
+                throw new Error('Invalid exchange rate');
+            }
+
+            const updated = Number(rateData.time_last_update_unix);
+            const now = Math.floor(Date.now() / 1000);
+
+            if (updated > now || now - updated > 48 * 60 * 60) {
+                throw new Error('Exchange rate is outdated');
+            }
+
+            kesRateCache[state.currency] = rateData;
+        }
+
+        if (requestId !== kesDisplayRequest) return;
+
+        const converted = Math.round(
+            Number(state.amount) * rateData.rates.KES
+        );
+
+        value.textContent = `KES ${converted.toLocaleString('en-KE')}`;
+
+        note.textContent =
+            `Estimated conversion from ${state.currency}. Final amount confirmed at Paystack checkout.`;
+
+    } catch (error) {
+        if (requestId !== kesDisplayRequest) return;
+
+        value.textContent = 'Conversion unavailable';
+        note.textContent =
+            'You can still proceed. The final conversion will be calculated securely.';
+    }
+}
+
+
+        
         // Application State
         let state = {
             currency: 'CHF',
@@ -825,6 +926,7 @@
 
             renderAmountPresets();
             updateCTA();
+            updateKesEquivalent();
         }
 
         // Update Frequency (One-Time vs Monthly)
@@ -848,6 +950,7 @@
             state.amount = val;
             renderAmountPresets();
             updateCTA();
+            updateKesEquivalent();
         }
 
         // Handle Custom Amount Input
@@ -866,6 +969,7 @@
             updateImpactCaption();
             syncMpesaAmountDisplay();
             updateCTA();
+            updateKesEquivalent();
         }
 
         function updateImpactCaption() {
@@ -933,6 +1037,7 @@ if (method === 'mpesa' && state.currency !== 'KSH') {
             });
 
             updateCTA();
+            updateKesEquivalent();
         }
 
         // Update Main CTA Text and Styling
