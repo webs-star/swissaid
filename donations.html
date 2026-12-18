@@ -890,15 +890,17 @@
         function switchPaymentMethod(method) {
             state.paymentMethod = method;
 
-            // Paystack and M-Pesa are configured for KSH. Bank transfers retain CHF/USD.
-            if ((method === 'mpesa' || method === 'card') && state.currency !== 'KSH') {
-                setCurrency('KSH');
-                showToast(method === 'mpesa'
-                    ? 'Donation currency switched to KSH for M-Pesa'
-                    : 'Paystack online donations are processed in KSH');
-            } else if (method === 'bank' && state.currency === 'KSH') {
-                setCurrency('CHF');
-            }
+
+// M-Pesa requires KSH. Paystack accepts the donor's selected
+// currency on this page; conversion to KSH happens securely
+// inside the Supabase Edge Function.
+if (method === 'mpesa' && state.currency !== 'KSH') {
+    setCurrency('KSH');
+    showToast('M-Pesa donations are made in KSH');
+} else if (method === 'bank' && state.currency === 'KSH') {
+    setCurrency('CHF');
+}
+            
 
             // The current Paystack initialization endpoint creates one-time payments.
             if (method === 'card' && state.frequency === 'monthly') {
@@ -1043,10 +1045,18 @@ Payment Reference: DONATION`;
                 document.getElementById('donor-phone').focus();
                 return;
             }
-            if (state.currency !== 'KSH' || !Number.isSafeInteger(amount) || amount < 1 || amount > 1000000) {
-                showToast('Paystack donations must be a whole KSH amount between 1 and 1,000,000.');
-                return;
-            }
+
+
+if (
+    !['CHF', 'USD', 'KSH'].includes(state.currency) ||
+    !Number.isFinite(amount) ||
+    amount <= 0 ||
+    (state.currency === 'KSH' && !Number.isSafeInteger(amount))
+) {
+    showToast('Please enter a valid donation amount.');
+    return;
+}
+            
             if (state.frequency !== 'once') {
                 showToast('Please select One-Time for Paystack donations.');
                 return;
@@ -1066,7 +1076,13 @@ Payment Reference: DONATION`;
                         'apikey': SWISSAID_SUPABASE_PUBLISHABLE_KEY,
                         'Authorization': `Bearer ${SWISSAID_SUPABASE_ANON_JWT}`
                     },
-                    body: JSON.stringify({ name, email, phone, amount })
+                   body: JSON.stringify({
+    name,
+    email,
+    phone,
+    amount,
+    donor_currency: state.currency
+})
                 });
 
                 const result = await response.json().catch(() => ({}));
