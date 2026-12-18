@@ -1501,6 +1501,20 @@ footer.site-footer .footer-brand img {
     }
 }
 
+
+
+.admin-footer-link {
+  font-size:10px;
+  color:inherit;
+  text-decoration:none;
+  opacity:0.45;
+}
+
+.admin-footer-link:hover {
+  opacity:0.9;
+  text-decoration:underline;
+}
+  
 </style>
 </head>
 <body>
@@ -1548,7 +1562,7 @@ footer.site-footer .footer-brand img {
 
  <div class="nav-actions">
 
- <button class="btn btn-join1"
+ <button class="btn btn-join"
         onclick="window.open('https://swissaidconnectfoundation.com/contactform', '_blank')">
     Contact Us
 </button>
@@ -1980,7 +1994,7 @@ footer.site-footer .footer-brand img {
 
 
 <!-- JOIN / LOGIN PAGE (REPLACE your old joinPage block with this) -->
-<section id="joinPage" class="join-section" style="display:none;">
+<section id="joinPage" class="join-section1" style="display:none;">
   <div class="join-bg-box">
 
     <!-- Big visible SVG illustration (real drawings) -->
@@ -2135,17 +2149,21 @@ footer.site-footer .footer-brand img {
 
   </div>
 
-  <!-- COPYRIGHT -->
+
  <!-- COPYRIGHT -->
 <div class="footer-bottom">
   © <span id="footer-year"></span>
   Swiss Aid Connect Foundation · All rights reserved.
 
-  <div style="margin-top:5px;">
-    <a class="btn btn-join" href="#" data-key="join-nav"
-       style="font-size:10px;padding:3px 8px;">Admin Portal</a>
-    <small style="display:block;font-size:9px;opacity:0.45;">Admins Only</small>
-  </div>
+<div style="margin-top:5px;">
+  <a class="admin-footer-link" href="#joinPage"
+     onclick="event.preventDefault(); document.getElementById('joinPage').style.display='block'; document.getElementById('joinPage').scrollIntoView({behavior:'smooth'});">
+    Administrator Login
+  </a>
+  <small style="display:block;font-size:9px;opacity:0.45;">Admins Only</small>
+</div>
+
+  
 </div>
 
 </footer>
