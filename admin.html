@@ -111,30 +111,7 @@ input, textarea{
 <!-- ========================= -->
 <!-- MAIN CONTENT              -->
 <!-- ========================= -->
-
-  <!-- ADMIN LOGIN -->
-<section id="adminLogin" class="container" style="display:none;">
-  <div class="card" style="max-width:450px;margin:40px auto;">
-    <h3>Administrator Login</h3>
-    <p class="small">Sign in or create an account to access the administration panel.</p>
-
-    <label>Email</label>
-    <input id="emailInput" type="email" placeholder="Email" autocomplete="email">
-
-    <label>Password</label>
-    <input id="passwordInput" type="password" placeholder="Password" autocomplete="current-password">
-
-    <button id="emailLoginBtn" class="btn">Login</button>
-    <button id="emailSignupBtn" class="btn">Create Account</button>
-    <button id="googleBtn" class="btn">Continue with Google</button>
-
-    <p id="loginStatus" class="small"></p>
-  </div>
-</section>
-  
-  
-  
-<main class="container" id="adminContent" style="display:none;">
+<main class="container">
 
   <div class="card">
     <h3>Create Announcement</h3>
@@ -261,9 +238,8 @@ async function loadMessages() {
     list.appendChild(card);
   });
 }
-
 </script>
-
+  
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyAQNayCzqw8NwIRaky4o21TPMXvL1ED5Mc",
@@ -276,123 +252,61 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-
 const auth = firebase.auth();
 const db = firebase.database();
-
-let isAdmin = false;
 
 /* ========================= */
 /* ADMIN ACCESS CHECK        */
 /* ========================= */
+auth.onAuthStateChanged(async user=>{
+  if(!user) return window.location.href='/#joinPage';
 
-const adminLogin = document.getElementById('adminLogin');
-const adminContent = document.getElementById('adminContent');
-const loginStatus = document.getElementById('loginStatus');
-
-auth.onAuthStateChanged(async user => {
-  isAdmin = false;
-
-  adminContent.style.display = 'none';
-  adminLogin.style.display = 'none';
-
-  if (!user) {
-    adminLogin.style.display = 'block';
-    return;
-  }
-
-  try {
-    const snap = await db.ref('admins/' + user.uid).once('value');
-
-    if (snap.val() !== true) {
-      if (loginStatus) {
-        loginStatus.textContent =
-          'Access denied. You are not an approved administrator.';
-      }
-
-      await auth.signOut();
-      adminLogin.style.display = 'block';
-      return;
-    }
-
-    isAdmin = true;
-    adminContent.style.display = 'block';
-
-  } catch (error) {
-    console.error('Admin verification error:', error);
-
-    if (loginStatus) {
-      loginStatus.textContent = 'Unable to verify administrator access.';
-    }
-
-    await auth.signOut();
-    adminLogin.style.display = 'block';
+  const snap = await db.ref('admins/' + user.uid).once('value');
+  if(!snap.exists()){
+    alert('Access denied — admin only');
+    return window.location.href='/swissaid/members/dashboard.html';
   }
 });
 
 /* ========================= */
 /* POST ANNOUNCEMENT         */
 /* ========================= */
-
-document.getElementById('postAnn').addEventListener('click', async () => {
-  if (!isAdmin) return alert('Administrator access required.');
-
+document.getElementById('postAnn').addEventListener('click', async ()=> {
   const title = annTitle.value.trim();
   const body = annBody.value.trim();
+  if(!title || !body) return alert("All fields required");
 
-  if (!title || !body) return alert('All fields required');
+  const id = db.ref("announcements").push().key;
 
-  try {
-    const id = db.ref('announcements').push().key;
+  await db.ref("announcements/" + id).set({
+    title, body,
+    createdAt: new Date().toISOString()
+  });
 
-    await db.ref('announcements/' + id).set({
-      title,
-      body,
-      createdAt: new Date().toISOString()
-    });
-
-    annStatus.textContent = 'Posted successfully.';
-
-  } catch (error) {
-    console.error(error);
-    annStatus.textContent = 'Failed to post announcement.';
-  }
+  annStatus.textContent = "Posted successfully.";
 });
 
 /* ========================= */
 /* CREATE EVENT              */
 /* ========================= */
-
-document.getElementById('createEvent').addEventListener('click', async () => {
-  if (!isAdmin) return alert('Administrator access required.');
-
+document.getElementById('createEvent').addEventListener('click', async ()=> {
   const title = evTitle.value.trim();
   const date = evDate.value.trim();
   const loc = evLoc.value.trim();
   const desc = evDesc.value.trim();
 
-  if (!title) return alert('Title required');
+  if(!title) return alert("Title required");
 
-  try {
-    const id = db.ref('events').push().key;
+  const id = db.ref("events").push().key;
 
-    await db.ref('events/' + id).set({
-      title,
-      date,
-      location: loc,
-      description: desc,
-      createdAt: new Date().toISOString()
-    });
+  await db.ref("events/" + id).set({
+    title, date, location: loc, description: desc,
+    createdAt: new Date().toISOString()
+  });
 
-    evStatus.textContent = 'Event created.';
-
-  } catch (error) {
-    console.error(error);
-    evStatus.textContent = 'Failed to create event.';
-  }
+  evStatus.textContent = "Event created.";
 });
 </script>
 
-  
 </body>
 </html>
