@@ -85,21 +85,41 @@ header{
   text-align:left;
 }
 
+
 /* ================= SHAPES ================= */
 .shape-round,
 .shape-rounded,
 .shape-diagonal,
 .shape-hexagon,
-.shape-leaf{
-  width:50%;
+.shape-leaf {
+  width: 50%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
-.shape-round{ border-radius:50%; }
-.shape-rounded{ border-radius:20px; }
-.shape-diagonal{ clip-path:polygon(0 0, 100% 10%, 100% 100%, 0 90%); }
-.shape-hexagon{ clip-path:polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); }
-.shape-leaf{ clip-path:ellipse(50% 40% at 50% 50%); }
+/* PERFECT CIRCLE – SAME DIAMETER */
+.shape-round {
+  border-radius: 50%;
+}
 
+.shape-rounded {
+  border-radius: 20px;
+}
+
+.shape-diagonal {
+  clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 90%);
+}
+
+.shape-hexagon {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.shape-leaf {
+  clip-path: ellipse(50% 40% at 50% 50%);
+}
+
+  
 /* ================= CENTER SECTIONS ================= */
 .center-section{
   flex-direction:column;
@@ -306,7 +326,7 @@ footer{
 
 <!-- SECTION 4 -->
 <section class="section center-section">
-  <img src="https://images.pexels.com/photos/35154092/pexels-photo-35154092.jpeg" class="shape-hexagon">
+  <img src="https://images.pexels.com/photos/35154092/pexels-photo-35154092.jpeg" class="shape-round">
   <div class="text">
     <h2 data-key="s4-title">What Happens Inside Our Centres</h2>
 
