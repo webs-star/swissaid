@@ -808,7 +808,10 @@ footer.site-footer{
   color: #444;
 }
 
-/* IMAGE SHAPES */
+
+
+
+  /* ALTERNATING CIRCLE AND SQUARE IMAGES */
 .about-img {
   width: 320px;
   height: 320px;
@@ -822,27 +825,15 @@ footer.site-footer{
   object-fit: cover;
 }
 
-.about-img.circle {
-  border-radius: 80%;
+/* ODD IMAGES: CIRCLE */
+.about-img:nth-child(odd) {
+  border-radius: 50%;
 }
 
-
-.about-img.round-diamond {
- border-radius:50% 20% 50% 20%;
-  box-shadow:0 6px 18px rgba(11,97,182,0.3);
+/* EVEN IMAGES: SQUARE */
+.about-img:nth-child(even) {
+  border-radius: 0;
 }
-
-
-  
-.about-img.trapezium {
- border-radius: 37% 63% 66% 34% / 44% 38% 62% 56%;
-}
-
-.about-img.blob {
-  border-radius: 37% 63% 66% 34% / 44% 38% 62% 56%; 
-}
-
-
 
   
 
