@@ -219,8 +219,8 @@ footer{ background:#222; color:#eee; padding:30px; margin-top:60px; }
 <section class="section">
     <img src="https://images.pexels.com/photos/9431450/pexels-photo-9431450.jpeg" class="shape-leaf">
     <div class="text">
-        <h2 data-key="s4-title">Entrepreneurship & Economic Opportunities</h2>
-        <p data-key="s4-p1">
+        <h2 data-key="s3-title">Entrepreneurship & Economic Opportunities</h2>
+        <p data-key="s3-p1">
             Youth and women business incubation, vocational training, microfinance support, and entrepreneurship programs are implemented in Kiambu, Mombasa, and Nairobi. These initiatives provide mentorship, start-up support, financial literacy, access to markets, and digital skills, empowering participants to create sustainable businesses, secure employment, and improve their livelihoods.
         </p>
     </div>
@@ -229,14 +229,13 @@ footer{ background:#222; color:#eee; padding:30px; margin-top:60px; }
 <!-- 4. Sports, Arts & Civic Engagement -->
 <section class="section center-section">
     <div class="text">
-        <h2 data-key="s5-title">Sports, Arts & Civic Engagement</h2>
-        <p data-key="s5-p1">
-            Youth and women actively participate in sports, arts, culture, volunteerism, and civic engagement program in Nairobi, Nakuru, Machakos, Muranga and Kiambu. 
-      </p>
+        <h2 data-key="s4-title">Sports, Arts & Civic Engagement</h2>
+        <p data-key="s4-p1">
+            Youth and women actively participate in sports, arts, culture, volunteerism, and civic engagement programs in Nairobi, Nakuru, Machakos, Muranga and Kiambu. Through sporting events, creative arts, cultural activities, and community volunteering, participants develop teamwork, creativity, leadership, confidence, and active citizenship.
+        </p>
     </div>
     <img src="https://images.pexels.com/photos/5675818/pexels-photo-5675818.jpeg" class="shape-leaf">
 </section>
-
     
 <a href="https://webs-star.github.io/swissaid/" target="_blank" aria-label="Home">
   <button class="floating-home-btn floatHomeBtn" aria-label="Home">
@@ -256,111 +255,118 @@ footer{ background:#222; color:#eee; padding:30px; margin-top:60px; }
 document.addEventListener("DOMContentLoaded", () => {
   const translations = {
        
-en:{
-  "page-title":"Youth & Women Empowerment",
 
-  "s1-title":"Overview of Youth & Women Empowerment",
-  "s1-p1":"Our programs focus on actionable youth and women empowerment initiatives, including mentorship, leadership development, life skills, civic engagement, education, entrepreneurship, and digital inclusion. We aim to equip young people and women in Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos, and Mombasa with the knowledge, confidence, and opportunities needed to thrive socially, economically, and digitally.",
+const translations = {
+  en: {
+    "page-title": "Youth & Women Empowerment",
 
-  "s2-title":"Mentorship & Leadership Development",
-  "s2-p1":"Our mentorship and leadership programs empower youth and women through guidance, capacity building, and leadership training in Moyale, Nairobi, Muranga, and Kiambu. These programs promote civic responsibility, gender equality, confidence building, drug abuse prevention, and community-driven advocacy.",
+    "s1-title": "Overview of Youth & Women Empowerment",
+    "s1-p1": "Our programs focus on practical youth and women empowerment initiatives, including mentorship, leadership development, life skills, civic engagement, education, entrepreneurship, and digital inclusion. We aim to equip young people and women in Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos, and Mombasa with the knowledge, confidence, and opportunities needed to thrive socially, economically, and digitally.",
 
-  "s3-title":"Entrepreneurship & Economic Opportunities",
-  "s3-p1":"Youth and women business incubation, vocational training, microfinance support, and entrepreneurship programs are implemented in Kiambu, Mombasa, and Nairobi. These initiatives provide mentorship, start-up support, financial literacy, access to markets, and digital skills, empowering participants to create sustainable businesses, secure employment, and improve their livelihoods.",
+    "s2-title": "Mentorship & Leadership Development",
+    "s2-p1": "Our mentorship and leadership programs empower youth and women through guidance, capacity building, and leadership training in Moyale, Nairobi, Muranga, and Kiambu. These programs promote civic responsibility, gender equality, confidence building, drug abuse prevention, and community-driven advocacy.",
 
-  "s4-title":"Sports, Arts & Civic Engagement",
-  "s4-p1":"   Youth and women actively participate in sports, arts, culture, volunteerism, and civic engagement program in Nairobi, Nakuru, Machakos, Muranga and Kiambu.  ",
+    "s3-title": "Entrepreneurship & Economic Opportunities",
+    "s3-p1": "Youth and women business incubation, vocational training, microfinance support, and entrepreneurship programs are implemented in Kiambu, Mombasa, and Nairobi. These initiatives provide mentorship, start-up support, financial literacy, access to markets, and digital skills, empowering participants to create sustainable businesses, secure employment, and improve their livelihoods.",
 
-  "footer-text":"© Youth & Women Empowerment — All Rights Reserved."
-},
-  fr:{
-  "page-title":"Autonomisation des Jeunes et des Femmes",
+    "s4-title": "Sports, Arts & Civic Engagement",
+    "s4-p1": "Youth and women actively participate in sports, arts, culture, volunteerism, and civic engagement programs in Nairobi, Nakuru, Machakos, Muranga, and Kiambu. Through sporting events, creative arts, cultural activities, and community volunteering, participants develop teamwork, creativity, leadership, confidence, and active citizenship.",
 
-  "s1-title":"Aperçu de l’autonomisation des jeunes et des femmes",
-  "s1-p1":"Nos programmes se concentrent sur des initiatives concrètes d’autonomisation des jeunes et des femmes, notamment le mentorat, le développement du leadership, les compétences de vie, l’engagement civique, l’éducation, l’entrepreneuriat et l’inclusion numérique. Nous visons à équiper les jeunes et les femmes de Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos et Mombasa avec les connaissances, la confiance et les opportunités nécessaires pour réussir socialement, économiquement et numériquement.",
+    "footer-text": "© Youth & Women Empowerment — All Rights Reserved."
+  },
 
-  "s2-title":"Mentorat et Développement du Leadership",
-  "s2-p1":"Nos programmes de mentorat et de leadership renforcent les capacités des jeunes et des femmes grâce à l’accompagnement, au renforcement des compétences et à la formation au leadership à Moyale, Nairobi (centres communautaires de Kibera), Muranga (projets communautaires de Kandara) et Kiambu (initiatives de Thika et Ruiru). Ces programmes favorisent la responsabilité civique, l’égalité des genres, la confiance en soi, la prévention de la toxicomanie et les initiatives communautaires.",
+  fr: {
+    "page-title": "Autonomisation des Jeunes et des Femmes",
 
-  "s3-title":"Entrepreneuriat et Opportunités Économiques",
-  "s3-p1":"L’incubation d’entreprises pour les jeunes et les femmes, la formation professionnelle, le soutien à la microfinance et les programmes d’entrepreneuriat sont mis en œuvre à Kiambu, Mombasa et Nairobi. Ces initiatives offrent du mentorat, un soutien aux start-ups, la littératie financière, l’accès aux marchés et des compétences numériques, permettant aux participants de créer des entreprises durables et d’améliorer leurs moyens de subsistance.",
+    "s1-title": "Aperçu de l’autonomisation des jeunes et des femmes",
+    "s1-p1": "Nos programmes se concentrent sur des initiatives concrètes d’autonomisation des jeunes et des femmes, notamment le mentorat, le développement du leadership, les compétences de vie, l’engagement civique, l’éducation, l’entrepreneuriat et l’inclusion numérique. Nous visons à équiper les jeunes et les femmes de Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos et Mombasa avec les connaissances, la confiance et les opportunités nécessaires pour réussir socialement, économiquement et numériquement.",
 
-  "s4-title":"Sports, Arts et Engagement Civique",
-  "s4-p1":"Les jeunes et les femmes participent activement aux programmes de sport, d’arts, de culture, de bénévolat et d’engagement civique. Nairobi et Nakuru organisent des compétitions sportives et des événements artistiques ; Machakos et Muranga se concentrent sur les projets de leadership et de service communautaire ; Mombasa promeut l’entrepreneuriat et l’innovation sociale ; tandis que Kiambu encourage la créativité, l’innovation et la citoyenneté active.",
+    "s2-title": "Mentorat et Développement du Leadership",
+    "s2-p1": "Nos programmes de mentorat et de leadership renforcent les capacités des jeunes et des femmes grâce à l’accompagnement, au renforcement des compétences et à la formation au leadership à Moyale, Nairobi (centres communautaires de Kibera), Muranga (projets communautaires de Kandara) et Kiambu (initiatives de Thika et Ruiru). Ces programmes favorisent la responsabilité civique, l’égalité des genres, la confiance en soi, la prévention de la toxicomanie et les initiatives communautaires.",
 
-  "footer-text":"© Autonomisation des Jeunes et des Femmes — Tous droits réservés."
-},
-  de:{
-  "page-title":"Jugend- und Frauenförderung",
+    "s3-title": "Entrepreneuriat et Opportunités Économiques",
+    "s3-p1": "L’incubation d’entreprises pour les jeunes et les femmes, la formation professionnelle, le soutien à la microfinance et les programmes d’entrepreneuriat sont mis en œuvre à Kiambu, Mombasa et Nairobi. Ces initiatives offrent du mentorat, un soutien aux start-ups, la littératie financière, l’accès aux marchés et des compétences numériques, permettant aux participants de créer des entreprises durables et d’améliorer leurs moyens de subsistance.",
 
-  "s1-title":"Überblick über Jugend- und Frauenförderung",
-  "s1-p1":"Unsere Programme konzentrieren sich auf umsetzbare Initiativen zur Förderung von Jugendlichen und Frauen, einschließlich Mentoring, Führungsentwicklung, Lebenskompetenzen, bürgerschaftlichem Engagement, Bildung, Unternehmertum und digitaler Inklusion. Wir möchten junge Menschen und Frauen in Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos und Mombasa befähigen, sozial, wirtschaftlich und digital erfolgreich zu sein.",
+    "s4-title": "Sports, Arts et Engagement Civique",
+    "s4-p1": "Les jeunes et les femmes participent activement aux programmes de sport, d’arts, de culture, de bénévolat et d’engagement civique à Nairobi, Nakuru, Machakos, Muranga et Kiambu. Grâce aux événements sportifs, aux activités artistiques et culturelles ainsi qu’au bénévolat communautaire, les participants développent l’esprit d’équipe, la créativité, le leadership, la confiance en soi et la citoyenneté active.",
 
-  "s2-title":"Mentoring und Führungsentwicklung",
-  "s2-p1":"Unsere Mentoring- und Führungsprogramme stärken Jugendliche und Frauen durch Anleitung, Kompetenzaufbau und Führungstraining in Moyale, Nairobi (Kibera-Gemeinschaftszentren), Muranga (Kandara-Gemeinschaftsprojekte) und Kiambu (Thika & Ruiru Initiativen). Diese Programme fördern bürgerschaftliche Verantwortung, Gleichstellung der Geschlechter, Selbstvertrauen, Drogenprävention und gemeinschaftsbasierte Initiativen.",
+    "footer-text": "© Autonomisation des Jeunes et des Femmes — Tous droits réservés."
+  },
 
-  "s3-title":"Unternehmertum und Wirtschaftliche Chancen",
-  "s3-p1":"Jugend- und Frauen-Business-Inkubation, Berufsbildung, Mikrofinanzierung und Unternehmertumsprogramme werden in Kiambu, Mombasa und Nairobi umgesetzt. Diese Initiativen bieten Mentoring, Start-up-Unterstützung, Finanzkompetenz, Marktzugang und digitale Fähigkeiten, um nachhaltige Unternehmen und Lebensgrundlagen aufzubauen.",
+  de: {
+    "page-title": "Jugend- und Frauenförderung",
 
-  "s4-title":"Sport, Kunst und Bürgerschaftliches Engagement",
-  "s4-p1":"Jugendliche und Frauen nehmen aktiv an Sport-, Kunst-, Kultur-, Freiwilligen- und bürgerschaftlichen Programmen teil. Nairobi und Nakuru organisieren Wettbewerbe und kreative Kunstveranstaltungen; Machakos und Muranga konzentrieren sich auf Führungs- und Gemeinschaftsprojekte; Mombasa fördert Unternehmertum und soziale Innovation; Kiambu unterstützt Kreativität, Innovation und aktive Bürgerschaft.",
+    "s1-title": "Überblick über Jugend- und Frauenförderung",
+    "s1-p1": "Unsere Programme konzentrieren sich auf konkrete Initiativen zur Förderung von Jugendlichen und Frauen, einschließlich Mentoring, Führungsentwicklung, Lebenskompetenzen, bürgerschaftlichem Engagement, Bildung, Unternehmertum und digitaler Inklusion. Wir möchten junge Menschen und Frauen in Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos und Mombasa befähigen, sozial, wirtschaftlich und digital erfolgreich zu sein.",
 
-  "footer-text":"© Jugend- und Frauenförderung — Alle Rechte vorbehalten."
-},
-es:{
-  "page-title":"Empoderamiento de Jóvenes y Mujeres",
+    "s2-title": "Mentoring und Führungsentwicklung",
+    "s2-p1": "Unsere Mentoring- und Führungsprogramme stärken Jugendliche und Frauen durch Anleitung, Kompetenzaufbau und Führungstraining in Moyale, Nairobi (Kibera-Gemeinschaftszentren), Muranga (Kandara-Gemeinschaftsprojekte) und Kiambu (Thika- und Ruiru-Initiativen). Diese Programme fördern bürgerschaftliche Verantwortung, Gleichstellung der Geschlechter, Selbstvertrauen, Drogenprävention und gemeinschaftsbasierte Initiativen.",
 
-  "s1-title":"Visión General del Empoderamiento de Jóvenes y Mujeres",
-  "s1-p1":"Nuestros programas se centran en iniciativas accionables de empoderamiento de jóvenes y mujeres, incluyendo mentoría, desarrollo de liderazgo, habilidades para la vida, participación cívica, educación, emprendimiento e inclusión digital. Nuestro objetivo es equipar a jóvenes y mujeres en Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos y Mombasa con las herramientas necesarias para prosperar social, económica y digitalmente.",
+    "s3-title": "Unternehmertum und Wirtschaftliche Chancen",
+    "s3-p1": "Jugend- und Frauen-Business-Inkubation, Berufsbildung, Mikrofinanzierung und Unternehmertumsprogramme werden in Kiambu, Mombasa und Nairobi umgesetzt. Diese Initiativen bieten Mentoring, Start-up-Unterstützung, Finanzkompetenz, Marktzugang und digitale Fähigkeiten, um nachhaltige Unternehmen aufzubauen, Beschäftigungsmöglichkeiten zu schaffen und die Lebensgrundlagen zu verbessern.",
 
-  "s2-title":"Mentoría y Desarrollo de Liderazgo",
-  "s2-p1":"Nuestros programas de mentoría y liderazgo empoderan a jóvenes y mujeres mediante orientación, desarrollo de capacidades y formación en liderazgo en Moyale, Nairobi (centros comunitarios de Kibera), Muranga (proyectos comunitarios de Kandara) y Kiambu (iniciativas de Thika y Ruiru). Estos programas promueven la responsabilidad cívica, la igualdad de género, la confianza personal, la prevención del consumo de drogas y la defensa comunitaria.",
+    "s4-title": "Sport, Kunst und Bürgerschaftliches Engagement",
+    "s4-p1": "Jugendliche und Frauen nehmen aktiv an Sport-, Kunst-, Kultur-, Freiwilligen- und bürgerschaftlichen Programmen in Nairobi, Nakuru, Machakos, Muranga und Kiambu teil. Durch Sportveranstaltungen, kreative Kunst, kulturelle Aktivitäten und ehrenamtliches Engagement entwickeln die Teilnehmenden Teamfähigkeit, Kreativität, Führungsqualitäten, Selbstvertrauen und aktives Bürgertum.",
 
-  "s3-title":"Emprendimiento y Oportunidades Económicas",
-  "s3-p1":"La incubación de negocios para jóvenes y mujeres, la formación profesional, la microfinanciación y los programas de emprendimiento se implementan en Kiambu, Mombasa y Nairobi. Estas iniciativas ofrecen mentoría, apoyo a startups, educación financiera, acceso a mercados y habilidades digitales para crear negocios sostenibles y mejorar los medios de vida.",
+    "footer-text": "© Jugend- und Frauenförderung — Alle Rechte vorbehalten."
+  },
 
-  "s4-title":"Deportes, Artes y Participación Cívica",
-  "s4-p1":"Los jóvenes y las mujeres participan activamente en programas de deportes, arte, cultura, voluntariado y participación cívica. Nairobi y Nakuru organizan competiciones y eventos artísticos; Machakos y Muranga se centran en proyectos de liderazgo y servicio comunitario; Mombasa promueve el emprendimiento y la innovación social; Kiambu fomenta la creatividad, la innovación y la ciudadanía activa.",
+  es: {
+    "page-title": "Empoderamiento de Jóvenes y Mujeres",
 
-  "footer-text":"© Empoderamiento de Jóvenes y Mujeres — Todos los derechos reservados."
-},  
-    it:{
-  "page-title":"Empowerment di Giovani e Donne",
+    "s1-title": "Visión General del Empoderamiento de Jóvenes y Mujeres",
+    "s1-p1": "Nuestros programas se centran en iniciativas prácticas de empoderamiento de jóvenes y mujeres, incluyendo mentoría, desarrollo de liderazgo, habilidades para la vida, participación cívica, educación, emprendimiento e inclusión digital. Nuestro objetivo es equipar a jóvenes y mujeres en Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos y Mombasa con los conocimientos, la confianza y las oportunidades necesarias para prosperar social, económica y digitalmente.",
 
-  "s1-title":"Panoramica dell’Empowerment di Giovani e Donne",
-  "s1-p1":"I nostri programmi si concentrano su iniziative concrete di empowerment per giovani e donne, inclusi mentoring, sviluppo della leadership, competenze di vita, impegno civico, educazione, imprenditorialità e inclusione digitale. Puntiamo a fornire a giovani e donne di Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos e Mombasa gli strumenti per prosperare socialmente, economicamente e digitalmente.",
+    "s2-title": "Mentoría y Desarrollo de Liderazgo",
+    "s2-p1": "Nuestros programas de mentoría y liderazgo empoderan a jóvenes y mujeres mediante orientación, desarrollo de capacidades y formación en liderazgo en Moyale, Nairobi (centros comunitarios de Kibera), Muranga (proyectos comunitarios de Kandara) y Kiambu (iniciativas de Thika y Ruiru). Estos programas promueven la responsabilidad cívica, la igualdad de género, la confianza personal, la prevención del consumo de drogas y la participación comunitaria.",
 
-  "s2-title":"Mentoring e Sviluppo della Leadership",
-  "s2-p1":"I nostri programmi di mentoring e leadership rafforzano giovani e donne attraverso guida, sviluppo delle competenze e formazione alla leadership a Moyale, Nairobi (centri comunitari di Kibera), Muranga (progetti comunitari di Kandara) e Kiambu (iniziative di Thika e Ruiru). Questi programmi promuovono responsabilità civica, uguaglianza di genere, fiducia in sé, prevenzione della droga e iniziative comunitarie.",
+    "s3-title": "Emprendimiento y Oportunidades Económicas",
+    "s3-p1": "La incubación de negocios para jóvenes y mujeres, la formación profesional, la microfinanciación y los programas de emprendimiento se implementan en Kiambu, Mombasa y Nairobi. Estas iniciativas ofrecen mentoría, apoyo a startups, educación financiera, acceso a mercados y habilidades digitales para crear negocios sostenibles, generar empleo y mejorar los medios de vida.",
 
-  "s3-title":"Imprenditorialità e Opportunità Economiche",
-  "s3-p1":"L’incubazione di imprese per giovani e donne, la formazione professionale, la microfinanza e i programmi di imprenditorialità sono implementati a Kiambu, Mombasa e Nairobi. Queste iniziative offrono mentoring, supporto alle start-up, alfabetizzazione finanziaria, accesso ai mercati e competenze digitali per creare imprese sostenibili e migliorare i mezzi di sussistenza.",
+    "s4-title": "Deportes, Artes y Participación Cívica",
+    "s4-p1": "Los jóvenes y las mujeres participan activamente en programas de deportes, arte, cultura, voluntariado y participación cívica en Nairobi, Nakuru, Machakos, Muranga y Kiambu. A través de eventos deportivos, actividades artísticas y culturales y el voluntariado comunitario, los participantes desarrollan el trabajo en equipo, la creatividad, el liderazgo, la confianza y la ciudadanía activa.",
 
-  "s4-title":"Sport, Arte e Partecipazione Civica",
-  "s4-p1":"Giovani e donne partecipano attivamente a programmi di sport, arte, cultura, volontariato e impegno civico. Nairobi e Nakuru ospitano competizioni ed eventi artistici; Machakos e Muranga si concentrano su progetti di leadership e servizio comunitario; Mombasa promuove imprenditorialità e innovazione sociale; Kiambu incoraggia creatività, innovazione e cittadinanza attiva.",
+    "footer-text": "© Empoderamiento de Jóvenes y Mujeres — Todos los derechos reservados."
+  },
 
-  "footer-text":"© Empowerment di Giovani e Donne — Tutti i diritti riservati."
-},
+  it: {
+    "page-title": "Empowerment di Giovani e Donne",
 
-    sw:{
-  "page-title":"Uwezeshaji wa Vijana na Wanawake",
+    "s1-title": "Panoramica dell’Empowerment di Giovani e Donne",
+    "s1-p1": "I nostri programmi si concentrano su iniziative concrete di empowerment per giovani e donne, inclusi mentoring, sviluppo della leadership, competenze di vita, impegno civico, educazione, imprenditorialità e inclusione digitale. Puntiamo a fornire a giovani e donne di Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos e Mombasa le conoscenze, la fiducia e le opportunità necessarie per prosperare socialmente, economicamente e digitalmente.",
 
-  "s1-title":"Muhtasari wa Uwezeshaji wa Vijana na Wanawake",
-  "s1-p1":"Programu zetu zinazingatia miradi ya uwezeshaji wa vijana na wanawake, ikijumuisha malezi, uongozi, ujuzi wa maisha, ushiriki wa kijamii, elimu, ujasiriamali na ujumuishaji wa kidijitali. Tunakusudia kuwapa vijana na wanawake wa Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos na Mombasa zana za kufanikisha maisha yao kijamii, kiuchumi na kidijitali.",
+    "s2-title": "Mentoring e Sviluppo della Leadership",
+    "s2-p1": "I nostri programmi di mentoring e leadership rafforzano giovani e donne attraverso guida, sviluppo delle competenze e formazione alla leadership a Moyale, Nairobi (centri comunitari di Kibera), Muranga (progetti comunitari di Kandara) e Kiambu (iniziative di Thika e Ruiru). Questi programmi promuovono responsabilità civica, uguaglianza di genere, fiducia in sé, prevenzione dell’abuso di droghe e iniziative comunitarie.",
 
-  "s2-title":"Malezi na Maendeleo ya Uongozi",
-  "s2-p1":"Programu zetu za malezi na uongozi huimarisha vijana na wanawake kupitia mwongozo, ujenzi wa uwezo na mafunzo ya uongozi katika Moyale, Nairobi (vituo vya jamii Kibera), Muranga (miradi ya jamii Kandara) na Kiambu (miradi ya Thika na Ruiru). Programu hizi zinakuza uwajibikaji wa kijamii, usawa wa kijinsia, kujiamini, kuzuia matumizi ya dawa za kulevya na miradi ya kijamii.",
+    "s3-title": "Imprenditorialità e Opportunità Economiche",
+    "s3-p1": "L’incubazione di imprese per giovani e donne, la formazione professionale, la microfinanza e i programmi di imprenditorialità sono implementati a Kiambu, Mombasa e Nairobi. Queste iniziative offrono mentoring, supporto alle start-up, alfabetizzazione finanziaria, accesso ai mercati e competenze digitali per creare imprese sostenibili, generare occupazione e migliorare i mezzi di sussistenza.",
 
-  "s3-title":"Ujasiriamali na Fursa za Kiuchumi",
-  "s3-p1":"Uanzishaji wa biashara kwa vijana na wanawake, mafunzo ya ufundi, mikopo midogo na programu za ujasiriamali zinafanyika Kiambu, Mombasa na Nairobi. Miradi hii hutoa malezi, msaada wa kuanzisha biashara, elimu ya fedha, upatikanaji wa masoko na ujuzi wa kidijitali ili kujenga biashara endelevu.",
+    "s4-title": "Sport, Arte e Partecipazione Civica",
+    "s4-p1": "Giovani e donne partecipano attivamente a programmi di sport, arte, cultura, volontariato e impegno civico a Nairobi, Nakuru, Machakos, Muranga e Kiambu. Attraverso eventi sportivi, attività artistiche e culturali e volontariato comunitario, i partecipanti sviluppano lavoro di squadra, creatività, leadership, fiducia in sé e cittadinanza attiva.",
 
-  "s4-title":"Michezo, Sanaa na Ushiriki wa Kijamii",
-  "s4-p1":"Vijana na wanawake hushiriki kikamilifu katika michezo, sanaa, utamaduni, kujitolea na miradi ya kijamii. Nairobi na Nakuru huandaa mashindano na matukio ya sanaa; Machakos na Muranga huzingatia miradi ya uongozi na huduma za jamii; Mombasa huendeleza ujasiriamali na ubunifu wa kijamii; Kiambu huhamasisha ubunifu na ushiriki wa kijamii.",
+    "footer-text": "© Empowerment di Giovani e Donne — Tutti i diritti riservati."
+  },
 
-  "footer-text":"© Uwezeshaji wa Vijana na Wanawake — Haki zote zimehifadhiwa."
-}
-  };
+  sw: {
+    "page-title": "Uwezeshaji wa Vijana na Wanawake",
 
+    "s1-title": "Muhtasari wa Uwezeshaji wa Vijana na Wanawake",
+    "s1-p1": "Programu zetu zinazingatia miradi ya uwezeshaji wa vijana na wanawake, ikijumuisha malezi, uongozi, ujuzi wa maisha, ushiriki wa kijamii, elimu, ujasiriamali na ujumuishaji wa kidijitali. Tunakusudia kuwapa vijana na wanawake wa Moyale, Nairobi, Muranga, Kiambu, Nakuru, Machakos na Mombasa maarifa, kujiamini na fursa za kufanikiwa kijamii, kiuchumi na kidijitali.",
+
+    "s2-title": "Malezi na Maendeleo ya Uongozi",
+    "s2-p1": "Programu zetu za malezi na uongozi huimarisha vijana na wanawake kupitia mwongozo, ujenzi wa uwezo na mafunzo ya uongozi katika Moyale, Nairobi (vituo vya jamii Kibera), Muranga (miradi ya jamii Kandara) na Kiambu (miradi ya Thika na Ruiru). Programu hizi zinakuza uwajibikaji wa kijamii, usawa wa kijinsia, kujiamini, kuzuia matumizi ya dawa za kulevya na mipango inayoongozwa na jamii.",
+
+    "s3-title": "Ujasiriamali na Fursa za Kiuchumi",
+    "s3-p1": "Uanzishaji na ukuzaji wa biashara kwa vijana na wanawake, mafunzo ya ufundi, msaada wa mikopo midogo na programu za ujasiriamali zinafanyika Kiambu, Mombasa na Nairobi. Miradi hii hutoa malezi, msaada wa kuanzisha biashara, elimu ya fedha, upatikanaji wa masoko na ujuzi wa kidijitali ili kujenga biashara endelevu, kuongeza ajira na kuboresha maisha.",
+
+    "s4-title": "Michezo, Sanaa na Ushiriki wa Kijamii",
+    "s4-p1": "Vijana na wanawake hushiriki kikamilifu katika michezo, sanaa, utamaduni, kujitolea na miradi ya kijamii katika Nairobi, Nakuru, Machakos, Muranga na Kiambu. Kupitia mashindano ya michezo, shughuli za sanaa na utamaduni pamoja na kujitolea katika jamii, washiriki huendeleza ushirikiano, ubunifu, uongozi, kujiamini na uwajibikaji wa kijamii.",
+
+    "footer-text": "© Uwezeshaji wa Vijana na Wanawake — Haki zote zimehifadhiwa."
+  }
+};
+
+      
   const toggleBtn = document.getElementById("langToggle");
   const menu = document.getElementById("langMenu");
 
