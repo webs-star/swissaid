@@ -498,16 +498,22 @@ footer.site-footer{
   max-height:600px; /* optional max height */
 }
 
-.about-image img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
+.serve-image {
+  width: 50%;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  overflow: hidden;
+  clip-path: none;
 }
 
+.serve-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-
-
-
+  
 .serve-section {
   padding:100px 18px;
   background:#fefefe;
@@ -565,20 +571,11 @@ footer.site-footer{
   margin-top:20px;
 }
 
-.serve-image {
-  flex:1;
-  min-width:280px;
-  display:flex;
-  justify-content:center;
-  position:relative;
-}
 
-.serve-image img {
+ .about-image img {
   width:100%;
-  max-width:500px;
-  height:auto;
+  height:100%;
   object-fit:cover;
-  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%); /* trapezium shape */
 }
 
 
@@ -1501,6 +1498,8 @@ footer.site-footer .footer-brand img {
     }
 }
 
+
+
 </style>
 </head>
 <body>
@@ -1546,14 +1545,21 @@ footer.site-footer .footer-brand img {
 
    
 
-      <div class="nav-actions">
-    <a class="btn btn-join" href="#" data-key="join-nav">Join</a>
+ <div class="nav-actions">
 
-    <button class="btn btn-donate"
+
+        
+    <button class="btn btn-join"
         onclick="window.open('https://swissaidconnectfoundation.com/donations', '_blank')">
     Donate
 </button>
-</div>
+
+  <button class="btn btn-donate"
+        onclick="window.open('https://swissaidconnectfoundation.com/contactform', '_blank')">
+    Contact Us
+</button>
+ 
+ </div>
       
     </div>
 
@@ -1602,7 +1608,7 @@ footer.site-footer .footer-brand img {
 
         <div class="hero-ctas" role="group" aria-label="Primary calls to action">
           <a class="cta cta-primary" href="#" data-key="focus-nav">Our Programs</a>
-          <a href="#" class="cta cta-outline" data-key="join-nav">Volunteer</a>
+          <a href="#" class="cta cta-outline" data-key="join-nav">Join Us</a>
         </div>
       </div>
     </div>
@@ -1644,8 +1650,8 @@ footer.site-footer .footer-brand img {
 
       <p class="serve-paragraph">
         <span class="line line1">
-          Our work is grounded in five core pillars — Education, Environment, Health,
-          Humanitarian Assistance, and Youth Development — ensuring that every community we serve
+          Our work is grounded in five core pillars: Education, Environment, Health,
+          Humanitarian Assistance, and Youth Development ensuring that every community we serve
           receives holistic and sustainable support.
         </span>
         <span class="line line2">
@@ -1658,7 +1664,7 @@ footer.site-footer .footer-brand img {
         </span>
         <span class="line line4">
           Our humanitarian programs provide relief, dignity, and hope to individuals facing
-          crisis — including children, persons with disabilities, families living with HIV/AIDS,
+          crisis including children, persons with disabilities, families living with HIV/AIDS,
           and those affected by poverty or addiction.
         </span>
         <span class="line line5">
@@ -1976,7 +1982,7 @@ footer.site-footer .footer-brand img {
 
 
 <!-- JOIN / LOGIN PAGE (REPLACE your old joinPage block with this) -->
-<section id="joinPage" class="join-section" style="display:none;">
+<section id="joinPage" class="join-section1" style="display:none;">
   <div class="join-bg-box">
 
     <!-- Big visible SVG illustration (real drawings) -->
@@ -2131,11 +2137,17 @@ footer.site-footer .footer-brand img {
 
   </div>
 
-  <!-- COPYRIGHT -->
-  <div class="footer-bottom">
-    © <span id="footer-year"></span>
-    Swiss Aid Connect Foundation · All rights reserved.
-  </div>
+
+
+<!-- COPYRIGHT -->
+<div class="footer-bottom">
+  © <span id="footer-year"></span>
+  Swiss Aid Connect Foundation · All rights reserved.
+
+ 
+</div>
+  
+
 
 </footer>
 
@@ -2316,75 +2328,6 @@ document.getElementById("footer-year").textContent =
 
 
   
-<div id="donateModal" class="modal">
-
-    <div class="modal-content">
-
-        <span class="close-btn" onclick="closeDonateModal()">&times;</span>
-
-        <h2>💝 Support SwissAid Connect Foundation</h2>
-
-        <p>
-            Your donation supports education, youth empowerment,
-            humanitarian assistance, environmental conservation,
-            and community development projects across Kenya.
-        </p>
-
-        <div class="bank-details">
-
-            <p>
-                <strong>Account Name:</strong>
-                SwissAid Connect Foundation
-            </p>
-
-            <p>
-                <strong>Bank:</strong>
-                Equity Bank Kenya
-            </p>
-
-            <p>
-                <strong>Account Number:</strong>
-                <span id="accountNumber">0220187480186</span>
-
-                <button
-                    type="button"
-                    onclick="copyAccount()"
-                    style="margin-left:10px;">
-                    Copy
-                </button>
-            </p>
-
-            <p>
-                <strong>SWIFT Code:</strong>
-                EQBLKENAXXX
-            </p>
-
-            <p>
-                <strong>Branch:</strong>
-                Murang'a Branch
-            </p>
-
-            <p>
-                <strong>Reference:</strong>
-                Donation
-            </p>
-
-        </div>
-
-        <p>
-            After making your donation, kindly email your transaction
-            reference to:
-        </p>
-
-        <p>
-            <a href="mailto:swissaidconnectfoundation@gmail.com.">
-                swissaidconnectfoundation@gmail.com
-            </a>
-        </p>
-
-    </div>
-
-</div>
 <script>
 // ---------------- MOBILE MENU HANDLER ----------------
 const btnMenu = document.getElementById('btnMenu');
@@ -2517,8 +2460,8 @@ const translations = {
       
         'org-line1': 'Swiss Aid Connect',
         'org-line2': 'Foundation',
-        'join-btn': 'Join',
-        'donate-btn': 'Donate',
+       
+       
         'about-us-nav': 'About Us',
         'focus-nav': 'Our Focus Areas',
         'get-involved-nav': 'Get Involved',
@@ -2527,7 +2470,7 @@ const translations = {
         'hero-heading': 'Empowering Communities. Transforming Lives.',
         'hero-sub': 'Creating lasting impact through education, health, environment, humanitarian support, and youth development.',
         'programs-cta': 'Our Programs',
-        'volunteer-cta': 'Volunteer',
+     
         
         // IMPACT SECTION
         'impact-title': 'Our Global Impact',
@@ -2616,7 +2559,7 @@ const translations = {
       
         'org-line1': 'Swiss Aid Connect',
         'org-line2': 'Fondation',
-        'join-btn': 'Adhérer',
+       'about-us-nav': 'Contactez-nous',
         'donate-btn': 'Faire un Don',
         'about-us-nav': 'À Propos',
         'focus-nav': 'Nos Domaines d’Action',
@@ -2634,8 +2577,7 @@ const translations = {
 
         'impact-lives': 'Vies Touchées',
      
-        'impact-volunteers': 'Bénévoles Engagés',
-
+      
         // SERVE SECTION
         'serve-title': 'Créer un Changement Durable',
         'serve-p1': 'Notre travail repose sur cinq piliers fondamentaux : Éducation, Environnement, Santé, Assistance Humanitaire et Développement de la Jeunesse, assurant un soutien holistique et durable à chaque communauté que nous servons.',
@@ -2716,7 +2658,7 @@ const translations = {
       
         'org-line1': 'Swiss Aid Connect',
         'org-line2': 'Stiftung',
-        'join-btn': 'Beitreten',
+       'join-btn': 'Kontaktieren Sie uns',
         'donate-btn': 'Spenden',
         'about-us-nav': 'Über Uns',
         'focus-nav': 'Unsere Schwerpunkte',
@@ -2726,7 +2668,7 @@ const translations = {
         'hero-heading': 'Gemeinschaften Stärken. Leben Verändern.',
         'hero-sub': 'Schaffen Sie dauerhafte Wirkung durch Bildung, Gesundheit, Umwelt, humanitäre Unterstützung und Jugendförderung.',
         'programs-cta': 'Unsere Programme',
-        'volunteer-cta': 'Freiwillige',
+       
 
         // IMPACT SECTION
         'impact-title': 'Unser Globaler Einfluss',
@@ -2815,7 +2757,7 @@ const translations = {
       
         'org-line1': 'Swiss Aid Connect',
         'org-line2': 'Fundación',
-        'join-btn': 'Únete',
+       'join-btn': 'Contáctanos',
         'donate-btn': 'Dona',
         'about-us-nav': 'Sobre Nosotros',
         'focus-nav': 'Nuestras Áreas de Enfoque',
@@ -2825,8 +2767,7 @@ const translations = {
         'hero-heading': 'Empoderando Comunidades. Transformando Vidas.',
         'hero-sub': 'Creando un impacto duradero a través de la educación, la salud, el medio ambiente, el apoyo humanitario y el desarrollo juvenil.',
         'programs-cta': 'Nuestros Programas',
-        'volunteer-cta': 'Voluntario',
-
+       
         // IMPACT SECTION
         'impact-title': 'Nuestro Impacto Global',
         'impact-counties': 'Condados alcanzados',
@@ -2916,7 +2857,7 @@ const translations = {
        
         'org-line1': 'Swiss Aid Connect',
         'org-line2': 'Fondazione',
-        'join-btn': 'Unisciti',
+       'join-btn': 'Contattaci',
         'donate-btn': 'Dona',
         'about-us-nav': 'Chi Siamo',
         'focus-nav': 'Le Nostre Aree di Intervento',
@@ -2926,7 +2867,7 @@ const translations = {
         'hero-heading': 'Dare Potere alle Comunità. Trasformare le Vite.',
         'hero-sub': 'Creare un impatto duraturo attraverso l\'istruzione, la salute, l\'ambiente, il sostegno umanitario e lo sviluppo giovanile.',
         'programs-cta': 'I Nostri Programmi',
-        'volunteer-cta': 'Volontariato',
+      
         
         // IMPACT SECTION
         'impact-title': 'Il Nostro Impatto Globale',
@@ -3021,7 +2962,7 @@ const translations = {
        
         'org-line1': 'Swiss Aid Connect',
         'org-line2': 'Foundation (Msingi)',
-        'join-btn': 'Jiunge',
+       'join-btn': 'Wasiliana nasi',
         'donate-btn': 'Toa Mchango',
         'about-us-nav': 'Kuhusu Sisi',
         'focus-nav': 'Maeneo Yetu ya Kuzingatia',
@@ -3038,7 +2979,7 @@ const translations = {
         'impact-counties': 'Kaunti Zilizofikiwa',
         'impact-lives': 'Maisha Yaliyoguswa',
       
-        'impact-volunteers': 'Wajitoleaji Walioshiriki',
+      
 
         // SERVE SECTION
         'serve-title': 'Kuunda Mabadiliko ya Kudumu',
