@@ -498,16 +498,22 @@ footer.site-footer{
   max-height:600px; /* optional max height */
 }
 
-.about-image img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
+.serve-image {
+  width: 50%;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  overflow: hidden;
+  clip-path: none;
 }
 
+.serve-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-
-
-
+  
 .serve-section {
   padding:100px 18px;
   background:#fefefe;
@@ -565,20 +571,11 @@ footer.site-footer{
   margin-top:20px;
 }
 
-.serve-image {
-  flex:1;
-  min-width:280px;
-  display:flex;
-  justify-content:center;
-  position:relative;
-}
 
-.serve-image img {
+ .about-image img {
   width:100%;
-  max-width:500px;
-  height:auto;
+  height:100%;
   object-fit:cover;
-  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%); /* trapezium shape */
 }
 
 
@@ -811,42 +808,43 @@ footer.site-footer{
   color: #444;
 }
 
-/* IMAGE SHAPES */
+
+
+/* IMAGE DIMENSIONS */
 .about-img {
   width: 320px;
   height: 320px;
   overflow: hidden;
   flex-shrink: 0;
+  border-radius: 0 !important;
 }
 
 .about-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
-.about-img.circle {
-  border-radius: 80%;
+/* 1st: CIRCLE */
+.about-block:nth-of-type(2) .about-img {
+  border-radius: 50% !important;
 }
 
-
-.about-img.round-diamond {
- border-radius:50% 20% 50% 20%;
-  box-shadow:0 6px 18px rgba(11,97,182,0.3);
+/* 2nd: SQUARE */
+.about-block:nth-of-type(3) .about-img {
+  border-radius: 0 !important;
 }
 
-
-  
-.about-img.trapezium {
- border-radius: 37% 63% 66% 34% / 44% 38% 62% 56%;
+/* 3rd: CIRCLE */
+.about-block:nth-of-type(4) .about-img {
+  border-radius: 50% !important;
 }
 
-.about-img.blob {
-  border-radius: 37% 63% 66% 34% / 44% 38% 62% 56%; 
+/* 4th: SQUARE */
+.about-block:nth-of-type(5) .about-img {
+  border-radius: 0 !important;
 }
-
-
-
   
 
 /* ALTERNATE BLOCKS */
@@ -1611,7 +1609,7 @@ footer.site-footer .footer-brand img {
 
         <div class="hero-ctas" role="group" aria-label="Primary calls to action">
           <a class="cta cta-primary" href="#" data-key="focus-nav">Our Programs</a>
-          <a href="#" class="cta cta-outline" data-key="join-nav">Volunteer</a>
+          <a href="#" class="cta cta-outline" data-key="join-nav">Join Us</a>
         </div>
       </div>
     </div>
@@ -1653,8 +1651,8 @@ footer.site-footer .footer-brand img {
 
       <p class="serve-paragraph">
         <span class="line line1">
-          Our work is grounded in five core pillars — Education, Environment, Health,
-          Humanitarian Assistance, and Youth Development — ensuring that every community we serve
+          Our work is grounded in five core pillars: Education, Environment, Health,
+          Humanitarian Assistance, and Youth Development ensuring that every community we serve
           receives holistic and sustainable support.
         </span>
         <span class="line line2">
@@ -1667,7 +1665,7 @@ footer.site-footer .footer-brand img {
         </span>
         <span class="line line4">
           Our humanitarian programs provide relief, dignity, and hope to individuals facing
-          crisis — including children, persons with disabilities, families living with HIV/AIDS,
+          crisis including children, persons with disabilities, families living with HIV/AIDS,
           and those affected by poverty or addiction.
         </span>
         <span class="line line5">
@@ -1832,7 +1830,7 @@ footer.site-footer .footer-brand img {
         <p>
           Swiss Aid Connect Foundation is a dedicated non-profit organization committed to transforming
           lives through compassion, service, and sustainable community development. Guided by our five
-          core pillars—Education, Environment, Health, Humanitarian Support, and Youth Empowerment—we
+          core pillars: Education, Environment, Health, Humanitarian Support, and Youth Empowermentwe
           strive to uplift vulnerable populations and build stronger, more resilient communities.
         </p>
       </div>
@@ -1866,7 +1864,7 @@ footer.site-footer .footer-brand img {
       <div class="about-text">
         <h3>Our Vision</h3>
         <p>
-          We envision a world where every individual—regardless of background or circumstance—has the
+          We envision a world where every individual regardless of background or circumstance has the
           opportunity to learn, thrive, and live with dignity. Through inclusive development, long-term
           partnerships, environmental stewardship, and youth-focused empowerment, we aim to inspire
           generations of leaders who will build a brighter and more equitable future.
@@ -1956,7 +1954,7 @@ footer.site-footer .footer-brand img {
         <div class="focus-icon"><i class="fas fa-hands-helping"></i></div>
         <span class="focus-ribbon">Humanitarian Aid</span>
       </div>
-      <p>We deliver rapid, compassionate assistance to individuals and families affected by crises, disasters, and hardship. Our humanitarian efforts provide lifesaving relief—including food, clean water, shelter, hygiene supplies, and psychosocial support—helping communities rebuild with dignity and hope.</p>
+      <p>We deliver rapid, compassionate assistance to individuals and families affected by crises, disasters, and hardship. Our humanitarian efforts provide lifesaving relief including food, clean water, shelter, hygiene supplies, and psychosocial support helping communities rebuild with dignity and hope.</p>
 
       <a href="https://webs-star.github.io/swissaid/humanitarian" class="focus-btn">Learn More</a>
     </div>
@@ -2147,11 +2145,7 @@ footer.site-footer .footer-brand img {
   © <span id="footer-year"></span>
   Swiss Aid Connect Foundation · All rights reserved.
 
-  <div style="margin-top:5px;">
-    <a class="btn btn-join" href="#" data-key="join-nav"
-       style="font-size:10px;padding:3px 8px;">Admin Portal</a>
-    <small style="display:block;font-size:9px;opacity:0.45;">Admins Only</small>
-  </div>
+ 
 </div>
   
 
@@ -2267,65 +2261,115 @@ footer.site-footer .footer-brand img {
   color: #e4edf8;
 }
 
-/* MOBILE RESPONSIVENESS */
 
+
+/* COMPACT MOBILE FOOTER ONLY */
 @media (max-width: 768px) {
 
-  .site-footer {
-    padding-top: 30px;
+  footer.site-footer {
+    padding: 15px 0 0 !important;
   }
 
-  .footer-focus {
-    padding-bottom: 30px;
+  footer.site-footer .footer-container {
+    padding: 0 14px !important;
   }
 
-  .footer-focus h3 {
-    font-size: 22px;
+  /* FOCUS AREAS */
+  footer.site-footer .footer-focus {
+    padding-bottom: 12px !important;
+    border-bottom-width: 1px !important;
   }
 
-  .focus-links {
-    gap: 12px 20px;
-    font-size: 15px;
+  footer.site-footer .footer-focus h3 {
+    font-size: 17px !important;
+    margin-bottom: 7px !important;
   }
 
-  .footer-main {
-    grid-template-columns: 1fr;
-    gap: 25px;
-    padding: 35px 0;
+  footer.site-footer .focus-links {
+    gap: 7px 12px !important;
+    padding-top: 8px !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    border-top-width: 1px !important;
   }
 
-  .footer-brand img {
-    width: 100%;
-    max-width: 400px;
-    margin: auto;
+  /* FOUNDATION INFORMATION */
+  footer.site-footer .footer-main {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    padding: 15px 0 !important;
+    border-bottom-width: 1px !important;
   }
 
-  .footer-description {
-    font-size: 17px;
+  /* SMALL LOGO AND BRAND */
+  footer.site-footer .footer-brand {
+    gap: 12px !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
   }
 
-  .footer-contact {
-    font-size: 15px;
-    padding: 22px 0 30px;
+  footer.site-footer .footer-brand img {
+    width: 65px !important;
+    height: 65px !important;
+    max-width: 65px !important;
+    margin: 0 !important;
+    border-width: 2px !important;
+    padding: 2px !important;
+    flex-shrink: 0 !important;
   }
 
-  .contact-line {
-    margin-bottom: 12px;
-    line-height: 1.8;
+  footer.site-footer .brand-text h2 {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    margin: 0 0 4px !important;
   }
 
-  .footer-bottom {
-    font-size: 14px;
-    padding: 20px 10px;
+  footer.site-footer .brand-text p {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+  }
+
+  /* SHORTER DESCRIPTION */
+  footer.site-footer .footer-description {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+  }
+
+  /* CONTACT DETAILS */
+  footer.site-footer .footer-contact {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    padding: 12px 0 !important;
+  }
+
+  footer.site-footer .contact-line {
+    gap: 5px !important;
+    margin-bottom: 7px !important;
+    line-height: 1.5 !important;
+    align-items: flex-start !important;
+  }
+
+  footer.site-footer .contact-icon,
+  footer.site-footer .contact-icon i {
+    font-size: 14px !important;
+    margin-right: 2px !important;
+  }
+
+  footer.site-footer .contact-separator {
+    margin: 0 3px !important;
+  }
+
+  /* COPYRIGHT */
+  footer.site-footer .footer-bottom {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    padding: 10px 8px !important;
   }
 }
 
-.contact-icon i {
-    color: #FFD34E;
-    font-size: 23px;
-}
-
-
+  
 </style>
 
 <script>
@@ -2477,7 +2521,7 @@ const translations = {
         'hero-heading': 'Empowering Communities. Transforming Lives.',
         'hero-sub': 'Creating lasting impact through education, health, environment, humanitarian support, and youth development.',
         'programs-cta': 'Our Programs',
-        'volunteer-cta': 'Volunteer',
+     
         
         // IMPACT SECTION
         'impact-title': 'Our Global Impact',
@@ -2488,10 +2532,10 @@ const translations = {
         
         // SERVE SECTION
         'serve-title': 'Creating Lasting Change',
-        'serve-p1': 'Our work is grounded in five core pillars — Education, Environment, Health, Humanitarian Assistance, and Youth Development — ensuring that every community we serve receives holistic and sustainable support.',
+        'serve-p1': 'Our work is grounded in five core pillars: Education, Environment, Health, Humanitarian Assistance, and Youth Development ensuring that every community we serve receives holistic and sustainable support.',
         'serve-p2': 'Through educational programs, we open doors to knowledge and lifelong opportunity, while our health initiatives improve access to essential care for vulnerable groups.',
         'serve-p3': 'We promote environmental stewardship by supporting clean, safe, and sustainable practices that protect future generations.',
-        'serve-p4': 'Our humanitarian programs provide relief, dignity, and hope to individuals facing crisis — including children, persons with disabilities, families living with HIV/AIDS, and those affected by poverty or addiction.',
+        'serve-p4': 'Our humanitarian programs provide relief, dignity, and hope to individuals facing crisis including children, persons with disabilities, families living with HIV/AIDS, and those affected by poverty or addiction.',
         'serve-p5': 'By empowering youth with skills, mentorship, and opportunity, we help build communities that are resilient, inclusive, and ready for the future.',
         'learn-more-btn': 'Learn More',
 
@@ -2506,11 +2550,11 @@ const translations = {
         // ABOUT US PAGE (Headings & Body)
         'about-main-title': 'About Us',
         'about-who': 'Who We Are',
-        'about-who-body': 'Swiss Aid Connect Foundation is a dedicated non-profit organization committed to transforming lives through compassion, service, and sustainable community development. Guided by our five core pillars—Education, Environment, Health, Humanitarian Support, and Youth Empowerment—we strive to uplift vulnerable populations and build stronger, more resilient communities.',
+        'about-who-body': 'Swiss Aid Connect Foundation is a dedicated non-profit organization committed to transforming lives through compassion, service, and sustainable community development. Guided by our five core pillars: Education, Environment, Health, Humanitarian Support, and Youth Empowerment we strive to uplift vulnerable populations and build stronger, more resilient communities.',
         'about-mission': 'Our Mission',
         'about-mission-body': 'Our mission is to deliver impactful, sustainable solutions that restore dignity, expand opportunity, and strengthen community resilience. We focus on bridging gaps in education, improving access to essential healthcare, promoting environmental protection, empowering young people to lead, and providing rapid humanitarian assistance to families in crisis.',
         'about-vision': 'Our Vision',
-        'about-vision-body': 'We envision a world where every individual—regardless of background or circumstance—has the opportunity to learn, thrive, and live with dignity. Through inclusive development, long-term partnerships, environmental stewardship, and youth-focused empowerment, we aim to inspire generations of leaders who will build a brighter and more equitable future.',
+        'about-vision-body': 'We envision a world where every individual regardless of background or circumstance has the opportunity to learn, thrive, and live with dignity. Through inclusive development, long-term partnerships, environmental stewardship, and youth-focused empowerment, we aim to inspire generations of leaders who will build a brighter and more equitable future.',
         'about-what': 'What We Do',
         'about-what-body': 'Our work is centered on programs that create meaningful and lasting impact. We promote learning through educational resources, mentorship, and digital literacy. We support environmental restoration, climate awareness, and conservation action. Our healthcare initiatives provide medical outreach, screenings, and essential support to vulnerable families. In times of crisis, our humanitarian team delivers emergency food, shelter, and care. We also empower young people through leadership training, community engagement, and opportunities that shape their future.',
         
@@ -2524,7 +2568,7 @@ const translations = {
         'focus-health': 'Health',
         'focus-health-body': 'We improve access to essential healthcare by supporting medical outreach, health education, and critical interventions for vulnerable populations. Our programs focus on disease prevention, maternal and child health, mental wellness, and community health strengthening.',
         'focus-humanitarian': 'Humanitarian Aid',
-        'focus-humanitarian-body': 'We deliver rapid, compassionate assistance to individuals and families affected by crises, disasters, and hardship. Our humanitarian efforts provide lifesaving relief—including food, clean water, shelter, hygiene supplies, and psychosocial support—helping communities rebuild with dignity and hope.',
+        'focus-humanitarian-body': 'We deliver rapid, compassionate assistance to individuals and families affected by crises, disasters, and hardship. Our humanitarian efforts provide lifesaving relief including food, clean water, shelter, hygiene supplies, and psychosocial support helping communities rebuild with dignity and hope.',
         'focus-youth': 'Youth Empowerment',
         'focus-youth-body': 'We equip young people with the skills, mentorship, and opportunities they need to lead and thrive. Through leadership training, entrepreneurship programs, life-skills development, and community involvement, we nurture confident, responsible, and empowered youth ready to shape a better tomorrow.',
 
@@ -2584,8 +2628,7 @@ const translations = {
 
         'impact-lives': 'Vies Touchées',
      
-        'impact-volunteers': 'Bénévoles Engagés',
-
+      
         // SERVE SECTION
         'serve-title': 'Créer un Changement Durable',
         'serve-p1': 'Notre travail repose sur cinq piliers fondamentaux : Éducation, Environnement, Santé, Assistance Humanitaire et Développement de la Jeunesse, assurant un soutien holistique et durable à chaque communauté que nous servons.',
@@ -2676,7 +2719,7 @@ const translations = {
         'hero-heading': 'Gemeinschaften Stärken. Leben Verändern.',
         'hero-sub': 'Schaffen Sie dauerhafte Wirkung durch Bildung, Gesundheit, Umwelt, humanitäre Unterstützung und Jugendförderung.',
         'programs-cta': 'Unsere Programme',
-        'volunteer-cta': 'Freiwillige',
+       
 
         // IMPACT SECTION
         'impact-title': 'Unser Globaler Einfluss',
@@ -2775,8 +2818,7 @@ const translations = {
         'hero-heading': 'Empoderando Comunidades. Transformando Vidas.',
         'hero-sub': 'Creando un impacto duradero a través de la educación, la salud, el medio ambiente, el apoyo humanitario y el desarrollo juvenil.',
         'programs-cta': 'Nuestros Programas',
-        'volunteer-cta': 'Voluntario',
-
+       
         // IMPACT SECTION
         'impact-title': 'Nuestro Impacto Global',
         'impact-counties': 'Condados alcanzados',
@@ -2876,7 +2918,7 @@ const translations = {
         'hero-heading': 'Dare Potere alle Comunità. Trasformare le Vite.',
         'hero-sub': 'Creare un impatto duraturo attraverso l\'istruzione, la salute, l\'ambiente, il sostegno umanitario e lo sviluppo giovanile.',
         'programs-cta': 'I Nostri Programmi',
-        'volunteer-cta': 'Volontariato',
+      
         
         // IMPACT SECTION
         'impact-title': 'Il Nostro Impatto Globale',
@@ -2988,7 +3030,7 @@ const translations = {
         'impact-counties': 'Kaunti Zilizofikiwa',
         'impact-lives': 'Maisha Yaliyoguswa',
       
-        'impact-volunteers': 'Wajitoleaji Walioshiriki',
+      
 
         // SERVE SECTION
         'serve-title': 'Kuunda Mabadiliko ya Kudumu',
